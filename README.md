@@ -1,0 +1,173 @@
+# Homelab Command — Homelab Dashboard (community version)
+
+A static homelab dashboard for your LAN. No build step, no framework, no
+server code — plain HTML, CSS and JavaScript. Tiles, groups, hosts, weather
+and branding all come from one file, `config/dashboard-config.json`, and
+there is a built-in **Admin page (`admin.html`)** that lets you configure
+the tiles and generate the files for your own install — no HTML editing.
+
+![Themes](https://img.shields.io/badge/themes-cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave-blue)
+
+## What it looks like
+
+- **Service tiles** in groups (Monitoring, Infrastructure, Media…), with
+  search, category filters, number-key launch (1–9, 0), a **Probe all**
+  button that pings every service from your browser, and a 3D tilt effect.
+- **System Status strip** powered by Uptime Kuma: live state, response
+  time, and the last 60 heartbeats (1 hour) per monitor.
+- **Weather** from Open-Meteo (no API key), clock, and five themes —
+  Cyberpunk (default), Tamriel, Midnight, Terminal, Synthwave — with
+  per-theme tile descriptions. Your theme choice is remembered.
+- **Hosts** section for the machines behind the services.
+
+## Quick start
+
+### Option A — configure in the browser (recommended)
+
+1. Download the deploy pack (`homelab-dashboard.zip`) or clone this repo.
+2. Serve the folder — any static server works:
+   ```sh
+   python3 -m http.server 8080
+   # open http://localhost:8080/admin.html
+   ```
+3. In **admin.html**, edit your branding, weather location, groups, tiles,
+   hosts and Kuma monitors. Use **Preview in dashboard** to check it live.
+4. Click **Download dashboard-config.json** and drop it into `config/`
+   next to `index.html`, replacing the example. Reload the dashboard.
+5. For a real install, also download **nginx.conf** and
+   **docker-compose.yml** from the Admin page (or use the shipped ones and
+   edit the Kuma host), then deploy as below.
+
+### Option B — edit the config file by hand
+
+Edit `config/dashboard-config.json` directly — see
+[docs/CONFIGURATION.md](docs/CONFIGURATION.md) for the schema — then
+reload the dashboard. No build step.
+
+## Project layout
+
+```
+index.html              Dashboard shell — structure only; tiles render from config
+admin.html              Admin configurator page (no server, no login — LAN only)
+config/
+  dashboard-config.json Tiles, groups, hosts, weather, branding, Kuma — THE file to edit
+assets/
+  css/                  base, motion, glass, effects, status, themes, admin
+  js/                   config.js (loader), theme.js, dashboard.js (render + clock/weather/probe),
+                        status.js (Kuma feed), admin.js (configurator)
+  favicon.png, favicon-32.png, apple-touch-icon.png
+nginx.conf              nginx template — serves the site, proxies /kuma/ to Uptime Kuma
+docker-compose.yml      nginx:alpine serving the site on port 8080
+docs/
+  CONFIGURATION.md      Config schema, Admin page, and every generated file
+```
+
+**CSS load order matters** — `base → motion → glass → effects → status`,
+with `themes.css` last so theme rules win. Don't reorder the `<link>` tags.
+Scripts are classic scripts (no modules), loaded at the end of `<body>`:
+`config.js` first, then `theme.js`, `dashboard.js`, `status.js`.
+
+## Deploy (Docker Compose / nginx)
+
+The site is static. Deploy `index.html`, `admin.html`, the whole `assets/`
+folder, `config/`, `nginx.conf` and `docker-compose.yml`, preserving paths:
+
+```sh
+# on your Docker host, in the folder with these files:
+docker compose down && docker compose up -d
+curl -s -o /dev/null -w "index: %{http_code}\n" http://localhost:8080/
+curl -s -o /dev/null -w "config: %{http_code}\n" http://localhost:8080/config/dashboard-config.json
+curl -s -o /dev/null -w "admin: %{http_code}\n" http://localhost:8080/admin.html
+```
+
+All three should return `200`. (Use `down && up -d`, not a plain `up -d`:
+replaced files can keep serving the old inode otherwise.)
+
+### File permissions
+
+Files `644`, directories `755`, so nginx can read them after a plain unzip:
+
+```sh
+chmod 644 index.html admin.html
+chmod -R a+rX assets config
+```
+
+### The /kuma/ proxy
+
+The System Status strip reads Kuma's public status API through the
+same-origin `/kuma/` proxy in `nginx.conf` — that avoids CORS problems.
+Set the Kuma host in `nginx.conf` (`proxy_pass http://<kuma-host>:3001/;`)
+and the same host in the config (`kuma.hostPort`). The Admin page generates
+both files with the host already substituted. If you don't use Kuma, set
+`"kuma": { "enabled": false }` and delete the `/kuma/` block from nginx.conf.
+
+## Uptime Kuma setup
+
+1. In Kuma: **Status Pages → New**, slug `default` (or your own slug —
+   put it in `kuma.slug`), add the monitors you want shown.
+2. Make the status page public (the dashboard only reads the public API).
+3. In the config, list the same monitors under `kuma.monitors` with
+   `key` (stable id), `name` (must match the monitor name in Kuma) and
+   `label` (shown under the name, e.g. `192.168.1.10:3000`).
+4. The strip auto-refreshes every 60 seconds. Uptime % is counted from the
+   same last 60 heartbeats (1h) that draw each bar, so the % always matches
+   the graph.
+
+## Weather
+
+Open-Meteo, no API key. Set `weather.latitude`, `weather.longitude`,
+`weather.timezone` and the location labels in the config (or the Admin
+page). Forecasts are on a multi-kilometre grid, so a city is precise enough.
+Set `"weather": { "enabled": false }` to hide the weather card.
+
+## Themes
+
+The active theme is the `data-theme` attribute on `<html>`; **Cyberpunk**
+is the default. The others — **Tamriel**, **Midnight**, **Terminal**,
+**Synthwave** — live in `assets/css/themes.css` as one block of CSS custom
+properties each. Tile descriptions are per-theme too: each tile has
+`description` (Cyberpunk), `descriptionPlain` (Midnight / Terminal /
+Synthwave) and `descriptionTamriel` — the plain/Tamriel variants fall back
+to `description` when omitted.
+
+**To add a theme:** copy one `[data-theme="…"]` block in `themes.css` and
+change the values, add the name to the whitelist in the `<head>` boot script
+and to `THEMES` in `theme.js`, and add one switcher button in `index.html`.
+
+## Admin page
+
+`admin.html` is a static page — no server, no login. It loads
+`config/dashboard-config.json`, lets you edit branding, weather, groups,
+tiles, hosts and Kuma monitors, shows a live tile preview and the generated
+JSON, and generates:
+
+| File | What it is | Where it goes |
+|---|---|---|
+| `dashboard-config.json` | The dashboard's data — tiles, groups, hosts, weather, branding, Kuma | `config/` next to `index.html` |
+| `nginx.conf` | nginx + `/kuma/` proxy with your Kuma host substituted | next to `index.html` (Docker host) |
+| `docker-compose.yml` | nginx serving the site on your chosen port | next to `index.html` (Docker host) |
+| `homelab-dashboard.zip` | Deploy pack: everything above + `index.html`, `admin.html`, `assets/` | unzip where you serve the dashboard |
+
+**Preview in dashboard** saves your edits to the browser only
+(`localStorage`) and opens `index.html?preview=1` — it does not overwrite
+the shipped config file. Edits are local until you download.
+
+> **LAN-only:** the dashboard has no login, and neither does the Admin
+> page. Run it on your home network only — do not expose it to the internet.
+
+## Notes / limits, honestly stated
+
+- Everything is **LAN-only by design**; tile links point at local addresses.
+  Off the LAN, Probe and the Kuma strip will report services as down even
+  when they are fine — they can only be reached from your network.
+- Weather and the Kuma feed are fetched from the **browser**, not a server.
+- The dashboard reads `config/dashboard-config.json` with `fetch`, so it
+  needs to be served over HTTP — opening `index.html` via `file://` falls
+  back to the built-in example config (the Admin page still works for
+  editing, but preview the dashboard over HTTP).
+- Tile descriptions are admin-authored HTML in the config — only put
+  descriptions you wrote yourself in there.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

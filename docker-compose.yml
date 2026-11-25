@@ -1,0 +1,18 @@
+# Homelab Dashboard — Docker Compose.
+# Serves the static dashboard with nginx. No build step.
+# Put this file next to index.html / admin.html / assets/ / config/ / nginx.conf, then:
+#   docker compose down && docker compose up -d
+# Open http://<your-host>:8080/ — and admin.html at http://<your-host>:8080/admin.html
+services:
+  dashboard:
+    image: nginx:alpine
+    container_name: homelab-dashboard
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./admin.html:/usr/share/nginx/html/admin.html:ro
+      - ./assets:/usr/share/nginx/html/assets:ro
+      - ./config:/usr/share/nginx/html/config:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

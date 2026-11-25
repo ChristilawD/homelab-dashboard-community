@@ -1,0 +1,53 @@
+/* Homelab Dashboard (community) · Admin page styles.
+   Self-contained — the dashboard's base.css is not loaded here. */
+:root{--bg:#05060a;--card:rgba(255,255,255,.06);--text:#f1f5f9;--muted:rgba(226,232,240,.65);--accent:#00f0ff;--magenta:#ff2a6d;--border:rgba(255,255,255,.14);--danger:#f87171;--ok:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#0f172a,#05060a) fixed;color:var(--text)}
+.wrap{max-width:1020px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);font-size:13px;letter-spacing:.08em}
+h1{margin:6px 0;font-size:28px}
+h2{margin:0 0 10px;font-size:19px}
+.sub{color:var(--muted);max-width:70ch;line-height:1.55}
+.warn{background:rgba(255,42,109,.12);border:1px solid rgba(255,42,109,.4);border-radius:12px;padding:10px 12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 2px;color:var(--muted)}
+input,select,textarea{width:100%;padding:9px 10px;margin:4px 0 8px;border:1px solid var(--border);background:rgba(255,255,255,.08);color:var(--text);border-radius:10px;font-size:14px}
+input[type=checkbox]{width:auto;margin-right:6px}
+textarea{min-height:64px;resize:vertical}
+select option{color:#1e293b}
+.btn{cursor:pointer;border:1px solid var(--border);background:rgba(255,255,255,.1);color:var(--text);border-radius:12px;padding:9px 14px;font-size:14px;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn.primary{background:var(--accent);color:#04121a;border-color:var(--accent);font-weight:700}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.status{padding:10px 12px;border-radius:12px;display:none}
+.status.show{display:block;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4)}
+.status.err{display:block;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4)}
+.errors{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);border-radius:12px;padding:10px 14px;margin:12px 0}
+.errors li{margin:4px 0}
+.item{border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;background:rgba(0,0,0,.2)}
+.item-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.item-head b{font-size:15px}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap}
+.item-actions .btn{padding:5px 10px;font-size:13px}
+.checkrow{display:flex;align-items:center;gap:4px;margin:8px 0}
+.checkrow label{margin:0}
+.preview-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:14px}
+.preview-tile{border:1px solid var(--border);border-radius:14px;padding:12px;background:rgba(255,255,255,.05)}
+.preview-tile .ic{font-size:20px}
+.preview-tile h3{margin:6px 0 4px;font-size:15px}
+.preview-tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.preview-tile .addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--accent)}
+.preview-tile.disabled{opacity:.65}
+.preview-group{grid-column:1/-1;font-weight:800;letter-spacing:.06em;margin-top:8px}
+pre{background:#02040c;border:1px solid var(--border);border-radius:12px;padding:14px;overflow:auto;max-height:420px;font-size:12px;line-height:1.5}
+details summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);padding:16px 0 32px}
+footer a{color:var(--accent)}
+code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:6px}

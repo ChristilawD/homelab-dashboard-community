@@ -1,0 +1,326 @@
+/* ============================================================
+   Homelab Dashboard (community) · assets/css/themes.css
+   Themes — loaded LAST (after status.css) so theme rules win.
+
+   FULLY INDEPENDENT THEMES
+   Each theme owns its background and atmosphere outright:
+   - Cyberpunk owns: striped sun (.bg-sun), rain (.bg-rain),
+     neon city skyline (.bg-city), perspective grid floor
+     (.floor3d), scan beams (.scanbeam), global scanlines
+     (body::after), background grid (body::before), data motes
+     (.bg-motes) and the neon border trace (.framefx).
+     Those layers are display:none in EVERY other theme.
+   - Midnight owns: star fields + moon + calm horizon (.tbg-midnight)
+   - Terminal owns: phosphor glow + CRT vignette (.tbg-terminal)
+     and its OWN CRT scanlines on body::after (different pattern,
+     green-tinted — not the cyberpunk scan beam / grid / motes).
+   - Synthwave owns: star sky + striped sunset sun + mountain
+     silhouette + its OWN perspective grid (.tbg-synthwave) —
+     different size, colours, speed and horizon from Cyberpunk's.
+   - Tamriel owns: mountain ridges + drifting mist + stone
+     vignette (.tbg-tamriel). No scan, no grid, no neon.
+   No non-Cyberpunk theme recolours or reuses a Cyberpunk layer.
+
+   The active theme is `data-theme` on <html> (default cyberpunk).
+   Palette / glass variables live in one block per theme below;
+   the generic re-skin block re-skins cards / weather / hosts /
+   controls / System Status from those vars so behaviour and
+   readability hold in every theme.
+
+   TO ADD A THEME: add a variable block, its own .tbg scene,
+   its name in the <head> boot script + assets/js/theme.js,
+   and one switcher button in index.html.
+   ============================================================ */
+
+/* ===== THEME SWITCHER (header, all themes) ===== */
+.topbar{flex-wrap:wrap;row-gap:10px}
+.top-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.theme-switcher{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ts-label{font-family:var(--font-m);font-size:10px;letter-spacing:.2em;color:var(--muted2);text-transform:uppercase;margin-right:1px}
+.ts-btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:5px 8px;min-height:28px;cursor:pointer;transition:color .15s,border-color .15s,box-shadow .15s}
+.ts-btn:hover{color:var(--text);border-color:var(--cyan)}
+.ts-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.ts-btn.on{color:var(--text);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 10px rgba(0,0,0,.25)}
+.ts-dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid var(--line);background:#888}
+.ts-dot.d-cyberpunk{background:linear-gradient(90deg,#00f0ff 50%,#ff2a6d 50%)}
+.ts-dot.d-midnight{background:linear-gradient(135deg,#6aa6d6,#25334d)}
+.ts-dot.d-terminal{background:#33ff66;border-color:#17572e}
+.ts-dot.d-synthwave{background:linear-gradient(90deg,#ff71ce,#ffc44d)}
+.ts-dot.d-tamriel{background:linear-gradient(135deg,#c9a86a 0%,#8fa8bf 55%,#3a4149 100%)}
+@media(max-width:560px){.topbar .loc{display:none}.ts-label{display:none}}
+
+/* ============================================================
+   CYBERPUNK-ONLY FX GATE
+   Scan beam, scanlines, grid floor, motes and border trace
+   belong to Cyberpunk alone — hard-off everywhere else.
+   ============================================================ */
+html:not([data-theme="cyberpunk"]) .bg-sun,
+html:not([data-theme="cyberpunk"]) .bg-rain,
+html:not([data-theme="cyberpunk"]) .bg-city,
+html:not([data-theme="cyberpunk"]) .floor3d,
+html:not([data-theme="cyberpunk"]) .bg-motes,
+html:not([data-theme="cyberpunk"]) .scanbeam,
+html:not([data-theme="cyberpunk"]) .framefx{display:none !important}
+/* Cyberpunk background grid + scanlines are also its own */
+html:not([data-theme="cyberpunk"]) body::before{
+  background:
+    radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--magenta) 10%, transparent), transparent 60%),
+    radial-gradient(800px 500px at -10% 20%, color-mix(in srgb, var(--cyan) 9%, transparent), transparent 60%);
+  background-size:auto,auto;animation:none}
+html:not([data-theme="cyberpunk"]) body::after{display:none;content:none}
+
+/* ============================================================
+   PER-THEME BACKGROUND SCENES (.tbg) — hidden by default,
+   exactly one is shown, only for its own theme.
+   ============================================================ */
+.tbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+html[data-theme="midnight"] .tbg-midnight{display:block}
+html[data-theme="terminal"] .tbg-terminal{display:block}
+html[data-theme="synthwave"] .tbg-synthwave{display:block}
+html[data-theme="tamriel"] .tbg-tamriel{display:block}
+
+/* ----- MIDNIGHT: calm night sky, stars, moon, soft horizon ----- */
+.tbg-midnight{background:linear-gradient(180deg,#060a13 0%,#0a0e16 42%,#0d1421 78%,#090e17 100%)}
+.mid-stars{position:absolute;inset:0;opacity:.75;
+  background:
+    radial-gradient(1.5px 1.5px at 8% 12%, #fff, transparent 60%),radial-gradient(1px 1px at 18% 28%, #cfe2ff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 27% 8%, #fff, transparent 60%),radial-gradient(1px 1px at 36% 22%, #dbeafe, transparent 60%),
+    radial-gradient(1px 1px at 47% 14%, #fff, transparent 60%),radial-gradient(1.5px 1.5px at 58% 26%, #cfe2ff, transparent 60%),
+    radial-gradient(1px 1px at 66% 9%, #fff, transparent 60%),radial-gradient(1px 1px at 74% 30%, #e6eefc, transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 16%, #fff, transparent 60%),radial-gradient(1px 1px at 93% 24%, #cfe2ff, transparent 60%),
+    radial-gradient(1px 1px at 13% 42%, #dbeafe, transparent 60%),radial-gradient(1px 1px at 52% 38%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 79% 44%, #fff, transparent 60%),radial-gradient(1px 1px at 31% 48%, #cfe2ff, transparent 60%);
+  background-size:760px 560px;animation:midTwinkle 5.5s ease-in-out infinite alternate}
+.mid-stars2{position:absolute;inset:0;opacity:.45;
+  background:
+    radial-gradient(1px 1px at 22% 18%, #fff, transparent 60%),radial-gradient(1px 1px at 43% 32%, #cfe2ff, transparent 60%),
+    radial-gradient(1px 1px at 61% 12%, #fff, transparent 60%),radial-gradient(1px 1px at 88% 38%, #dbeafe, transparent 60%),
+    radial-gradient(1px 1px at 5% 34%, #fff, transparent 60%),radial-gradient(1px 1px at 70% 48%, #cfe2ff, transparent 60%);
+  background-size:520px 420px;animation:midTwinkle 7.5s ease-in-out infinite alternate-reverse}
+@keyframes midTwinkle{from{opacity:.35}to{opacity:.8}}
+.mid-moon{position:absolute;top:5%;right:9%;width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%, #f7fafc 0%, #d3dce9 52%, #9dafc4 100%);
+  box-shadow:0 0 54px rgba(185,205,235,.28),0 0 130px rgba(140,170,215,.13);opacity:.9}
+.mid-moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(14px 14px at 62% 58%, rgba(120,140,165,.28), transparent 65%),radial-gradient(9px 9px at 38% 66%, rgba(120,140,165,.24), transparent 65%),radial-gradient(7px 7px at 56% 30%, rgba(120,140,165,.2), transparent 65%)}
+.mid-horizon{position:absolute;left:0;right:0;bottom:0;height:34vh;
+  background:linear-gradient(to top, rgba(16,26,44,.65), rgba(16,26,44,.18) 55%, transparent)}
+@media(max-width:640px){.mid-moon{width:72px;height:72px;right:6%}}
+
+/* ----- TERMINAL: phosphor glow + CRT vignette (CRT lines are on body::after, below) ----- */
+.tbg-terminal{background:radial-gradient(ellipse 92% 72% at 50% 42%, #061a0d 0%, #020604 56%, #010302 100%)}
+.term-glow{position:absolute;inset:0;background:radial-gradient(640px 420px at 50% 36%, rgba(51,255,102,.08), transparent 66%),radial-gradient(900px 600px at 50% 110%, rgba(51,255,102,.05), transparent 60%)}
+.term-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.6) 100%);box-shadow:inset 0 0 180px rgba(0,0,0,.85),inset 0 0 60px rgba(0,0,0,.55)}
+/* Terminal's OWN CRT scanlines: fine green-tinted phosphor lines + a
+   very subtle brightness flicker. Not the cyberpunk beam/grid/motes. */
+html[data-theme="terminal"] body::after{display:block;content:"";opacity:.5;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px),repeating-linear-gradient(90deg, rgba(51,255,102,.025) 0 2px, transparent 2px 4px);
+  animation:crtFlicker 4.2s steps(12) infinite}
+@keyframes crtFlicker{0%,100%{opacity:.5}48%{opacity:.44}50%{opacity:.56}72%{opacity:.47}}
+
+/* ----- SYNTHWAVE: its own sunset, mountains and grid ----- */
+.tbg-synthwave{background:linear-gradient(180deg,#0e0422 0%,#2a0e52 32%,#57166b 50%,#8a2560 60%,#160a2b 61.5%,#0c0517 100%)}
+.sw-stars{position:absolute;top:0;left:0;right:0;height:56%;opacity:.8;
+  background:
+    radial-gradient(1.5px 1.5px at 10% 14%, #fff, transparent 60%),radial-gradient(1px 1px at 24% 26%, #ffd7f2, transparent 60%),
+    radial-gradient(1px 1px at 39% 10%, #c8f4ff, transparent 60%),radial-gradient(1.5px 1.5px at 55% 22%, #fff, transparent 60%),
+    radial-gradient(1px 1px at 68% 14%, #ffd7f2, transparent 60%),radial-gradient(1px 1px at 81% 28%, #fff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 92% 12%, #c8f4ff, transparent 60%),radial-gradient(1px 1px at 46% 34%, #fff, transparent 60%);
+  background-size:680px 420px}
+.sw-sun{position:absolute;left:50%;bottom:35%;transform:translateX(-50%);width:min(470px,74vw);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  background:linear-gradient(180deg,#ffe95a 0%,#ffb347 30%,#ff71ce 64%,#b967ff 100%);
+  box-shadow:0 0 80px rgba(255,113,206,.45),0 0 170px rgba(255,113,206,.20);opacity:.92}
+.sw-sun::after{content:"";position:absolute;left:0;right:0;top:52%;bottom:0;
+  background:repeating-linear-gradient(0deg, transparent 0 15px, rgba(22,10,43,.88) 15px 18px, transparent 18px 32px, rgba(22,10,43,.94) 32px 37px, transparent 37px 54px, rgba(22,10,43,1) 54px 61px)}
+.sw-mountains{position:absolute;left:0;right:0;bottom:38%;height:86px;background:#1c0b36;
+  clip-path:polygon(0 100%,0 62%,9% 38%,18% 58%,27% 26%,37% 52%,47% 32%,57% 60%,66% 28%,76% 50%,85% 34%,93% 56%,100% 42%,100% 100%)}
+.sw-grid{position:absolute;left:-28%;right:-28%;bottom:-4%;height:40%;
+  background:linear-gradient(rgba(255,113,206,.38) 1px, transparent 1px),linear-gradient(90deg, rgba(37,199,255,.30) 1px, transparent 1px);
+  background-size:58px 44px;transform:perspective(430px) rotateX(63deg);transform-origin:bottom center;
+  -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.95) 42%, transparent 96%);mask-image:linear-gradient(to top, rgba(0,0,0,.95) 42%, transparent 96%);
+  animation:swGridScroll 1.9s linear infinite;box-shadow:0 -1px 30px rgba(255,113,206,.22)}
+@keyframes swGridScroll{from{background-position:0 0,0 0}to{background-position:0 44px,0 0}}
+@media(max-width:640px){.sw-sun{bottom:37%}.sw-mountains{bottom:39%}}
+
+/* ----- TAMRIEL: stone sky, mountain ridges, drifting mist ----- */
+.tbg-tamriel{background:linear-gradient(180deg,#262b33 0%,#1f2329 34%,#252a31 58%,#171a1e 100%)}
+.tam-skyglow{position:absolute;inset:0;background:radial-gradient(820px 420px at 22% -4%, rgba(201,168,106,.09), transparent 62%),radial-gradient(760px 480px at 84% 6%, rgba(143,168,191,.10), transparent 62%),radial-gradient(300px 300px at 78% 10%, rgba(230,221,200,.10), transparent 65%)}
+.tam-mountains{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(48vh,430px);
+  -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,1) 72%, rgba(0,0,0,.92) 100%);mask-image:linear-gradient(to top, rgba(0,0,0,1) 72%, rgba(0,0,0,.92) 100%)}
+.tam-mist{position:absolute;left:-12%;right:-12%;height:96px;border-radius:50%;filter:blur(20px);pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(228,220,198,.15), transparent 68%);animation:mistDrift 11s ease-in-out infinite alternate}
+.tam-mist.m1{bottom:19%}
+.tam-mist.m2{bottom:29%;opacity:.65;animation-duration:14s;animation-delay:-5s}
+.tam-mist.m3{bottom:7%;opacity:.8;animation-duration:9s;animation-delay:-2s}
+@keyframes mistDrift{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+.tam-vignette{position:absolute;inset:0;box-shadow:inset 0 0 150px rgba(0,0,0,.52),inset 0 -60px 90px rgba(0,0,0,.35)}
+
+/* ============================================================
+   GENERIC RE-SKIN — glass surfaces for every non-Cyberpunk
+   theme, driven by the per-theme variables below.
+   ============================================================ */
+html:not([data-theme="cyberpunk"]) body{background:linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, var(--bg) 100%)}
+html:not([data-theme="cyberpunk"]) h1{animation:none}
+html:not([data-theme="cyberpunk"]) h1 .cy{color:var(--cyan);text-shadow:0 0 22px var(--glow-cy)}
+html:not([data-theme="cyberpunk"]) h1 .mg{color:var(--magenta);text-shadow:0 0 22px var(--glow-mg)}
+html:not([data-theme="cyberpunk"]) .kicker{animation:none}
+html:not([data-theme="cyberpunk"]) .clock{animation:none;color:var(--cyan);text-shadow:0 0 14px var(--glow-cy)}
+html:not([data-theme="cyberpunk"]) .wx-temp{animation:none}
+html:not([data-theme="cyberpunk"]) .card,
+html:not([data-theme="cyberpunk"]) .wx,
+html:not([data-theme="cyberpunk"]) .host,
+html:not([data-theme="cyberpunk"]) .search,
+html:not([data-theme="cyberpunk"]) details.deploy{-webkit-backdrop-filter:var(--glass-bf);backdrop-filter:var(--glass-bf)}
+html:not([data-theme="cyberpunk"]) .card{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi), 0 14px 30px var(--shadow-soft)}
+html:not([data-theme="cyberpunk"]) .card.mg{background:linear-gradient(160deg, color-mix(in srgb, var(--magenta) 13%, var(--glass-bg2)), var(--glass-bg));border-color:color-mix(in srgb, var(--magenta) 38%, transparent)}
+html:not([data-theme="cyberpunk"]) .card.yl{background:linear-gradient(160deg, color-mix(in srgb, var(--yellow) 11%, var(--glass-bg2)), var(--glass-bg));border-color:color-mix(in srgb, var(--yellow) 38%, transparent)}
+html:not([data-theme="cyberpunk"]) .card.gn{background:linear-gradient(160deg, color-mix(in srgb, var(--green) 11%, var(--glass-bg2)), var(--glass-bg));border-color:color-mix(in srgb, var(--green) 38%, transparent)}
+html:not([data-theme="cyberpunk"]) .card:hover{-webkit-backdrop-filter:var(--glass-bf-hover);backdrop-filter:var(--glass-bf-hover);border-color:color-mix(in srgb, var(--cyan) 65%, transparent);box-shadow:inset 0 1px 0 var(--glass-hi), 0 26px 44px var(--shadow-soft), 0 0 0 1px color-mix(in srgb, var(--cyan) 55%, transparent), 0 0 26px color-mix(in srgb, var(--cyan) 20%, transparent)}
+html:not([data-theme="cyberpunk"]) .card.disabled:hover{-webkit-backdrop-filter:var(--glass-bf);backdrop-filter:var(--glass-bf);box-shadow:inset 0 1px 0 var(--glass-hi), 0 14px 30px var(--shadow-soft)}
+html:not([data-theme="cyberpunk"]) .card::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--cyan) 16%, transparent), transparent 58%)}
+html:not([data-theme="cyberpunk"]) .card::after{background:linear-gradient(115deg, transparent 30%, color-mix(in srgb, #ffffff 10%, transparent) 48%, color-mix(in srgb, var(--cyan) 13%, transparent) 52%, transparent 70%)}
+html:not([data-theme="cyberpunk"]) .card h3{text-shadow:var(--card-ts)}
+html:not([data-theme="cyberpunk"]) .card p{color:var(--card-text);text-shadow:var(--card-ts)}
+html:not([data-theme="cyberpunk"]) .card .addr{text-shadow:var(--card-ts)}
+html:not([data-theme="cyberpunk"]) .card .icon{background:color-mix(in srgb, var(--cyan) 12%, transparent);border-color:color-mix(in srgb, var(--cyan) 42%, transparent);box-shadow:inset 0 1px 0 var(--glass-hi), 0 6px 14px var(--shadow-soft);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:not([data-theme="cyberpunk"]) .card.mg .icon{border-color:color-mix(in srgb, var(--magenta) 45%, transparent)}
+html:not([data-theme="cyberpunk"]) .card.yl .icon{border-color:color-mix(in srgb, var(--yellow) 45%, transparent)}
+html:not([data-theme="cyberpunk"]) .card.gn .icon{border-color:color-mix(in srgb, var(--green) 45%, transparent)}
+html:not([data-theme="cyberpunk"]) .key,
+html:not([data-theme="cyberpunk"]) .badge{background:color-mix(in srgb, var(--panel2) 65%, transparent);border-color:var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html:not([data-theme="cyberpunk"]) .badge{background:color-mix(in srgb, var(--yellow) 13%, transparent);border-color:color-mix(in srgb, var(--yellow) 45%, transparent)}
+html:not([data-theme="cyberpunk"]) .sdot{background:var(--muted2)}
+html:not([data-theme="cyberpunk"]) .wx{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi), 0 18px 36px var(--shadow-soft)}
+html:not([data-theme="cyberpunk"]) .wx:hover{box-shadow:inset 0 1px 0 var(--glass-hi), 0 26px 48px var(--shadow-soft), 0 0 30px color-mix(in srgb, var(--cyan) 16%, transparent)}
+html:not([data-theme="cyberpunk"]) .wx-temp,
+html:not([data-theme="cyberpunk"]) .wx-loc,
+html:not([data-theme="cyberpunk"]) .wx-cond .c1{text-shadow:var(--card-ts)}
+html:not([data-theme="cyberpunk"]) .wx-icon{background:color-mix(in srgb, var(--yellow) 10%, transparent);border-color:color-mix(in srgb, var(--yellow) 45%, transparent);box-shadow:inset 0 1px 0 var(--glass-hi), 0 4px 10px var(--shadow-soft)}
+html:not([data-theme="cyberpunk"]) .host{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi), 0 10px 22px var(--shadow-soft)}
+html:not([data-theme="cyberpunk"]) .host:hover{box-shadow:inset 0 1px 0 var(--glass-hi), 0 20px 34px var(--shadow-soft), 0 0 22px color-mix(in srgb, var(--cyan) 12%, transparent)}
+html:not([data-theme="cyberpunk"]) .host p{text-shadow:var(--card-ts)}
+html:not([data-theme="cyberpunk"]) .search{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi)}
+html:not([data-theme="cyberpunk"]) .search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan), 0 0 18px color-mix(in srgb, var(--cyan) 25%, transparent)}
+html:not([data-theme="cyberpunk"]) .fbtn{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html:not([data-theme="cyberpunk"]) .fbtn.on{background:var(--yellow);color:var(--on-accent);border-color:var(--yellow);box-shadow:0 6px 16px var(--shadow-soft)}
+html:not([data-theme="cyberpunk"]) .probe{background:color-mix(in srgb, var(--cyan) 8%, transparent)}
+html:not([data-theme="cyberpunk"]) .probe:hover{background:color-mix(in srgb, var(--cyan) 14%, transparent)}
+html:not([data-theme="cyberpunk"]) .fbtn:hover,
+html:not([data-theme="cyberpunk"]) .probe:hover{box-shadow:0 8px 18px var(--shadow-soft), 0 0 16px color-mix(in srgb, var(--cyan) 25%, transparent)}
+html:not([data-theme="cyberpunk"]) .sec-head .bar::after{background:linear-gradient(90deg,transparent, color-mix(in srgb, var(--yellow) 85%, transparent), transparent)}
+html:not([data-theme="cyberpunk"]) details.deploy{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-hi)}
+html:not([data-theme="cyberpunk"]) pre{background:var(--bg2);color:var(--text)}
+html:not([data-theme="cyberpunk"]) .copybtn{background:var(--cyan);color:var(--on-accent)}
+html:not([data-theme="cyberpunk"]) .kuma-panel{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border);-webkit-backdrop-filter:var(--glass-bf);backdrop-filter:var(--glass-bf);box-shadow:inset 0 1px 0 var(--glass-hi), 0 14px 30px var(--shadow-soft)}
+html:not([data-theme="cyberpunk"]) .kuma-pill{background:var(--pill-bg);border-color:var(--glass-border)}
+html:not([data-theme="cyberpunk"]) .kuma-pill.bad{color:var(--bad-text)}
+html:not([data-theme="cyberpunk"]) .kuma-btn{border-color:color-mix(in srgb, var(--cyan) 55%, transparent);background:color-mix(in srgb, var(--cyan) 7%, transparent)}
+html:not([data-theme="cyberpunk"]) .kuma-btn:hover{background:color-mix(in srgb, var(--cyan) 14%, transparent)}
+html:not([data-theme="cyberpunk"]) .kuma-btn.solid{color:var(--solid-text)}
+html:not([data-theme="cyberpunk"]) .krow{background:var(--row-bg);border-color:var(--line)}
+html:not([data-theme="cyberpunk"]) .krow .rt .st.down{color:var(--bad-text)}
+/* Heartbeat bars: the generic segment rule must ONLY paint the empty/idle
+   segments. The un-scoped version out-specified status.css's .hb i.u / .hb i.d
+   rules (html + attribute + class beats class + class), so every segment —
+   up and down alike — was painted the idle colour and the bars looked empty
+   in every non-Cyberpunk theme. Scope idle to classless segments and give
+   up/down/pending their own higher-specificity theme-colour rules. */
+html:not([data-theme="cyberpunk"]) .hb i:not(.u):not(.d):not(.p){background:var(--hb-idle)}
+html:not([data-theme="cyberpunk"]) .hb i.u{background:var(--green);opacity:.95}
+html:not([data-theme="cyberpunk"]) .hb i.d{background:var(--red);opacity:.95}
+html:not([data-theme="cyberpunk"]) .hb i.p{background:var(--yellow);opacity:.75}
+
+/* Tamriel & Midnight & Synthwave: calm the section-bar pulse (no neon sweep feel) */
+html[data-theme="tamriel"] .sec-head .bar::after,
+html[data-theme="midnight"] .sec-head .bar::after{animation-duration:7s;opacity:.5}
+html[data-theme="tamriel"] .sec-head .bar{background:linear-gradient(90deg,var(--yellow),transparent)}
+
+/* ============================================================
+   THEME DEFINITIONS — palette + glass variables only.
+   Backgrounds are the .tbg scenes above, not variables
+   recoloured from Cyberpunk.
+   ============================================================ */
+
+/* ===== MIDNIGHT — deep blue/grey, calm night ===== */
+html[data-theme="midnight"]{
+  color-scheme:dark;
+  --bg:#0a0e16; --bg2:#0c1220; --panel:#101725; --panel2:#151f31;
+  --line:#25334d; --line-bright:rgba(110,168,216,.28);
+  --cyan:#6aa6d6; --magenta:#8b7fb8; --yellow:#c9b458; --green:#4cb08c; --red:#d16060;
+  --text:#d9e3f0; --muted:#93a3bb; --muted2:#63748f;
+  --glass-bg:rgba(13,20,34,.78); --glass-bg2:rgba(23,35,56,.72);
+  --glass-border:rgba(140,170,215,.30); --glass-hi:rgba(255,255,255,.13);
+  --glass-bf:blur(16px) saturate(120%) brightness(1.03);
+  --glass-bf-hover:blur(18px) saturate(130%) brightness(1.06);
+  --shadow-soft:rgba(0,0,0,.35);
+  --card-text:#a7b6cc; --card-ts:0 1px 6px rgba(0,0,0,.45); --bad-text:#e89393;
+  --row-bg:rgba(0,0,0,.25); --pill-bg:rgba(0,0,0,.25); --hb-idle:#2a3850;
+  --on-accent:#131720; --solid-text:#06130d;
+  --glow-cy:rgba(106,166,214,.32); --glow-mg:rgba(139,127,184,.32);
+}
+html[data-theme="midnight"] body{background:linear-gradient(180deg,#0c1220 0%,#0a0e16 48%,#080c13 100%)}
+html[data-theme="midnight"] body::before{background:radial-gradient(900px 520px at 82% -10%, rgba(106,166,214,.10), transparent 62%),radial-gradient(760px 480px at -10% 24%, rgba(139,127,184,.07), transparent 60%)}
+
+/* ===== TERMINAL — green-on-black CRT ===== */
+html[data-theme="terminal"]{
+  color-scheme:dark;
+  --bg:#020604; --bg2:#031007; --panel:#04140a; --panel2:#06200f;
+  --line:#17572e; --line-bright:rgba(51,255,102,.30);
+  --cyan:#2bff62; --magenta:#8aff5a; --yellow:#d8ff3d; --green:#2bff62; --red:#ff5040;
+  --text:#c2ffd2; --muted:#63b87c; --muted2:#3d7a52;
+  --font-d:'Share Tech Mono',monospace; --font-b:'Share Tech Mono',monospace;
+  --glass-bg:rgba(3,18,8,.84); --glass-bg2:rgba(5,28,13,.78);
+  --glass-border:rgba(51,255,102,.32); --glass-hi:rgba(51,255,102,.13);
+  --glass-bf:blur(10px) saturate(110%) brightness(1.02);
+  --glass-bf-hover:blur(12px) saturate(120%) brightness(1.05);
+  --shadow-soft:rgba(0,0,0,.5);
+  --card-text:#93d8a6; --card-ts:0 0 6px rgba(51,255,102,.22); --bad-text:#ff8a7a;
+  --row-bg:rgba(0,0,0,.35); --pill-bg:rgba(0,0,0,.35); --hb-idle:#0f3a1e;
+  --on-accent:#02140a; --solid-text:#02140a;
+  --glow-cy:rgba(43,255,98,.40); --glow-mg:rgba(138,255,90,.35);
+}
+html[data-theme="terminal"] body{background:#020604}
+html[data-theme="terminal"] body::before{background:radial-gradient(800px 480px at 50% -8%, rgba(51,255,102,.08), transparent 62%)}
+html[data-theme="terminal"] h1{animation:crtFlicker 5s steps(14) infinite}
+
+/* ===== SYNTHWAVE — purple/pink sunset (own sun + grid above) ===== */
+html[data-theme="synthwave"]{
+  color-scheme:dark;
+  --bg:#160a2b; --bg2:#1e0d38; --panel:#241145; --panel2:#2e1754;
+  --line:#4a2a80; --line-bright:rgba(255,113,206,.30);
+  --cyan:#25c7ff; --magenta:#ff71ce; --yellow:#ffc44d; --green:#2effa8; --red:#ff3860;
+  --text:#f6efff; --muted:#bda9e2; --muted2:#826fb0;
+  --glass-bg:rgba(28,15,55,.72); --glass-bg2:rgba(46,23,82,.66);
+  --glass-border:rgba(255,160,220,.34); --glass-hi:rgba(255,255,255,.20);
+  --glass-bf:blur(20px) saturate(160%) brightness(1.08);
+  --glass-bf-hover:blur(24px) saturate(175%) brightness(1.12);
+  --shadow-soft:rgba(5,0,15,.45);
+  --card-text:#cdbcf0; --card-ts:0 1px 6px rgba(10,0,25,.55); --bad-text:#ff8fab;
+  --row-bg:rgba(10,0,25,.30); --pill-bg:rgba(10,0,25,.30); --hb-idle:#3a2266;
+  --on-accent:#2a1503; --solid-text:#04150c;
+  --glow-cy:rgba(37,199,255,.45); --glow-mg:rgba(255,113,206,.45);
+}
+html[data-theme="synthwave"] body{background:linear-gradient(180deg,#1e0d38 0%,#160a2b 55%,#0d0518 100%)}
+html[data-theme="synthwave"] body::before{background:radial-gradient(900px 500px at 84% -10%, rgba(255,113,206,.12), transparent 60%),radial-gradient(760px 480px at -8% 22%, rgba(37,199,255,.09), transparent 60%)}
+
+/* ===== TAMRIEL — aged parchment & stone, Elder Scrolls-inspired ===== */
+html[data-theme="tamriel"]{
+  color-scheme:dark;
+  --bg:#171a1e; --bg2:#1e2228; --panel:#23282f; --panel2:#2a3038;
+  --line:#4b5058; --line-bright:rgba(201,168,106,.28);
+  --cyan:#8fa8bf; --magenta:#b08d57; --yellow:#c9a86a; --green:#6f8f6a; --red:#b85a4a;
+  --text:#e6ddc8; --muted:#a8a294; --muted2:#6e726e;
+  --font-d:'Cinzel','Times New Roman',serif;
+  --glass-bg:rgba(28,30,34,.86); --glass-bg2:rgba(42,45,50,.80);
+  --glass-border:rgba(201,168,106,.30); --glass-hi:rgba(230,221,200,.12);
+  --glass-bf:blur(14px) saturate(85%) brightness(1.02);
+  --glass-bf-hover:blur(16px) saturate(90%) brightness(1.05);
+  --shadow-soft:rgba(0,0,0,.45);
+  --card-text:#c2bba8; --card-ts:0 1px 6px rgba(0,0,0,.55); --bad-text:#e0a090;
+  --row-bg:rgba(0,0,0,.28); --pill-bg:rgba(0,0,0,.28); --hb-idle:#3a3f47;
+  --on-accent:#1e1c16; --solid-text:#0f1a0f;
+  --glow-cy:rgba(143,168,191,.28); --glow-mg:rgba(176,141,87,.28);
+}
+html[data-theme="tamriel"] body{background:linear-gradient(180deg,#1e2228 0%,#171a1e 62%,#121418 100%)}
+html[data-theme="tamriel"] body::before{background:radial-gradient(860px 480px at 80% -10%, rgba(201,168,106,.07), transparent 60%),radial-gradient(720px 460px at -8% 20%, rgba(143,168,191,.06), transparent 60%)}
+html[data-theme="tamriel"] h1{letter-spacing:.04em}
