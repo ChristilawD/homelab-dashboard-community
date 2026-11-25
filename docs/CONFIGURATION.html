@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Configuration — Homelab Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060a;--panel:#0d1420;--text:#e6edf3;--muted:#8b98a9;--accent:#00f0ff;--magenta:#ff2a6d;--border:#223047}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent)}
+header{position:sticky;top:0;background:rgba(5,6,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+header b{font-family:Orbitron,monospace;letter-spacing:.08em}
+header nav a{margin-left:16px;text-decoration:none;font-weight:600}
+main{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+h1,h2,h3{font-family:Orbitron,monospace;line-height:1.3}
+h1{font-size:28px;border-bottom:2px solid var(--accent);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px;color:var(--accent)}
+h3{font-size:16px;margin-top:28px}
+p,li{font-size:15px}
+code{font-family:'Share Tech Mono',monospace;background:#16202e;padding:1px 6px;border-radius:6px;font-size:13px}
+pre{background:#0a1220;border:1px solid var(--border);border-radius:12px;padding:16px;overflow-x:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#101a2a;font-family:Orbitron,monospace;font-size:12px;letter-spacing:.04em}
+tr:nth-child(even) td{background:#0a101c}
+.muted{color:var(--muted)}
+@media (max-width:700px){h1{font-size:22px}main{padding:20px 14px 48px}}
+</style>
+</head>
+<body>
+<header><b>HOMELAB COMMAND // CONFIGURATION</b><nav><a href="../index.html">&larr; Dashboard</a><a href="../admin.html">Admin page</a></nav></header>
+<main>
+<h1>Configuration — Homelab Dashboard (community version)</h1>
+<p>Everything about the dashboard's content lives in one file:</p>
+<pre><code>config/dashboard-config.json
+</code></pre>
+<p>The dashboard (<code>index.html</code>) fetches it on load and renders from it. If the
+file cannot be fetched (for example the page was opened via <code>file://</code>), the
+dashboard falls back to a built-in copy of the example config, so the page
+never comes up blank. Edit the file by hand, or use the <strong>Admin page
+(<code>admin.html</code>)</strong> — both produce the same file.</p>
+<h2>The config file</h2>
+<p>Top level:</p>
+<pre><code class="language-json">{
+  &quot;version&quot;: 1,
+  &quot;branding&quot;: { &quot;...&quot;: &quot;...&quot; },
+  &quot;weather&quot;: { &quot;...&quot;: &quot;...&quot; },
+  &quot;groups&quot;: [ &quot;...&quot; ],
+  &quot;tiles&quot;: [ &quot;...&quot; ],
+  &quot;hosts&quot;: [ &quot;...&quot; ],
+  &quot;kuma&quot;: { &quot;...&quot;: &quot;...&quot; }
+}
+</code></pre>
+<h3>branding</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>siteName</code></td>
+<td>string</td>
+<td>Browser tab title</td>
+</tr>
+<tr>
+<td><code>kicker</code></td>
+<td>string</td>
+<td>Small line above the hero title, e.g. <code>// HOMELAB MAINFRAME</code></td>
+</tr>
+<tr>
+<td><code>titleHtml</code></td>
+<td>string (HTML)</td>
+<td>Hero title — use <code>&lt;br&gt;</code> for a line break</td>
+</tr>
+<tr>
+<td><code>subtitle</code></td>
+<td>string</td>
+<td>Hero paragraph under the title</td>
+</tr>
+<tr>
+<td><code>footer</code></td>
+<td>string</td>
+<td>Footer line</td>
+</tr>
+<tr>
+<td><code>lanSubnet</code></td>
+<td>string</td>
+<td>Top-bar network label, e.g. <code>192.168.1.0/24</code></td>
+</tr>
+<tr>
+<td><code>locationLabel</code></td>
+<td>string</td>
+<td>Top-bar location, e.g. <code>YOUR CITY // STATE</code></td>
+</tr>
+<tr>
+<td><code>defaultTheme</code></td>
+<td>string</td>
+<td><code>cyberpunk</code> (default), <code>tamriel</code>, <code>midnight</code>, <code>terminal</code> or <code>synthwave</code>. Applies only when the visitor has never picked a theme (their choice is remembered in the browser)</td>
+</tr>
+</tbody>
+</table>
+<h3>weather</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td>Show the weather card</td>
+</tr>
+<tr>
+<td><code>latitude</code> / <code>longitude</code></td>
+<td>number</td>
+<td>Location for Open-Meteo (no key). A city is precise enough</td>
+</tr>
+<tr>
+<td><code>timezone</code></td>
+<td>string</td>
+<td>IANA timezone, e.g. <code>America/Denver</code> — used for the clock date line and the forecast</td>
+</tr>
+<tr>
+<td><code>locationLabel</code></td>
+<td>string</td>
+<td>Full location name, e.g. <code>Springfield</code></td>
+</tr>
+<tr>
+<td><code>locationShort</code></td>
+<td>string</td>
+<td>Short label in the weather card header, e.g. <code>SPRINGFIELD // IL</code></td>
+</tr>
+</tbody>
+</table>
+<h3>groups</h3>
+<p>One entry per section on the dashboard, in display order:</p>
+<pre><code class="language-json">{ &quot;id&quot;: &quot;monitoring&quot;, &quot;number&quot;: &quot;01&quot;, &quot;title&quot;: &quot;Monitoring &amp; Logs&quot;, &quot;subtitle&quot;: &quot;DOCKER HOST · 192.168.1.10&quot; }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>Stable id, lowercase letters/numbers/dashes. Tiles refer to it</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>string</td>
+<td>Section number shown in the heading (<code>01</code>, <code>02</code>…)</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>Section heading</td>
+</tr>
+<tr>
+<td><code>subtitle</code></td>
+<td>string</td>
+<td>Small label on the right of the heading</td>
+</tr>
+</tbody>
+</table>
+<p>A group with no enabled tiles is not shown. The Hosts section number is
+computed automatically (groups + 1). The filter buttons under the search
+box are rebuilt from the groups, so renamed groups still filter.</p>
+<h3>tiles</h3>
+<p>One entry per service card, in display order within its group:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;grafana&quot;,
+  &quot;group&quot;: &quot;monitoring&quot;,
+  &quot;name&quot;: &quot;Grafana&quot;,
+  &quot;url&quot;: &quot;http://192.168.1.10:3000&quot;,
+  &quot;address&quot;: &quot;192.168.1.10:3000&quot;,
+  &quot;description&quot;: &quot;The war-room wall — every metric …&quot;,
+  &quot;descriptionPlain&quot;: &quot;Dashboards for all metrics …&quot;,
+  &quot;descriptionTamriel&quot;: &quot;The great scrying wall …&quot;,
+  &quot;icon&quot;: &quot;clock&quot;,
+  &quot;accent&quot;: &quot;&quot;,
+  &quot;badge&quot;: &quot;&quot;,
+  &quot;keywords&quot;: &quot;dashboards prometheus loki explore&quot;,
+  &quot;enabled&quot;: true,
+  &quot;probe&quot;: true
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>Stable id, lowercase letters/numbers/dashes. Also the <code>data-copy</code> key for per-theme descriptions. Must be unique across tiles <strong>and</strong> hosts</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>string</td>
+<td>Id of a group above. A tile with an unknown group is a validation error</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>Card title</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>string</td>
+<td>Link target. <strong>Empty = a greyed-out card</strong> for services with no web UI (see <code>badge</code> / <code>openHtml</code>)</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td>string</td>
+<td>Address shown at the bottom of the card</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string (HTML)</td>
+<td>Card text in the Cyberpunk theme</td>
+</tr>
+<tr>
+<td><code>descriptionPlain</code></td>
+<td>string (HTML)</td>
+<td>Card text in Midnight / Terminal / Synthwave. Falls back to <code>description</code></td>
+</tr>
+<tr>
+<td><code>descriptionTamriel</code></td>
+<td>string (HTML)</td>
+<td>Card text in the Tamriel theme. Falls back to <code>description</code></td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>string</td>
+<td>Named icon — see below. Or set <code>iconSvg</code> to raw SVG inner markup instead</td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td>string</td>
+<td><code>""</code> (default), <code>"gn"</code> (green), <code>"yl"</code> (yellow), <code>"mg"</code> (magenta)</td>
+</tr>
+<tr>
+<td><code>badge</code></td>
+<td>string</td>
+<td>Small badge in the card header, e.g. <code>No web UI</code>, <code>Cron · 03:00</code></td>
+</tr>
+<tr>
+<td><code>keywords</code></td>
+<td>string</td>
+<td>Extra search words (name is always searched)</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td><code>false</code> hides the tile</td>
+</tr>
+<tr>
+<td><code>probe</code></td>
+<td>boolean</td>
+<td>Include this tile in <strong>Probe all</strong> (only tiles with a URL are probed)</td>
+</tr>
+<tr>
+<td><code>openHtml</code></td>
+<td>string (HTML, optional)</td>
+<td>Right-hand text in the bottom row of a no-URL card, e.g. <code>SCHED &lt;b&gt;04:00&lt;/b&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>Link tiles get number-key shortcuts <strong>1–9, 0</strong> automatically, in overall
+display order (the number shown on the card). Disabled tiles get no key.</p>
+<p><strong>Icons</strong> (named set in <code>assets/js/config.js</code>, reusing the original SVGs):
+<code>pulse</code>, <code>clock</code>, <code>check</code>, <code>database</code>, <code>list</code>, <code>refresh</code>, <code>layers</code>,
+<code>wifi</code>, <code>git</code>, <code>monitor</code>, <code>shield</code>, <code>play</code>, <code>chart</code>. To add one, add an
+entry to <code>HOMELAB_ICONS</code> in <code>config.js</code> (and the same list in <code>admin.js</code>
+so the Admin picker offers it).</p>
+<h3>hosts</h3>
+<p>One entry per machine in the Hosts section, in display order:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;host-main&quot;,
+  &quot;name&quot;: &quot;docker-host&quot;,
+  &quot;info&quot;: &quot;192.168.1.10 · ssh docker-host&quot;,
+  &quot;description&quot;: &quot;The mothership — Docker host …&quot;,
+  &quot;descriptionPlain&quot;: &quot;Docker host. Runs the monitoring stack …&quot;,
+  &quot;descriptionTamriel&quot;: &quot;The capital hold — Docker host …&quot;
+}
+</code></pre>
+<p><code>descriptionPlain</code> / <code>descriptionTamriel</code> behave like the tile ones.
+<code>enabled: false</code> hides a host.</p>
+<h3>kuma</h3>
+<pre><code class="language-json">{
+  &quot;enabled&quot;: true,
+  &quot;basePath&quot;: &quot;/kuma&quot;,
+  &quot;slug&quot;: &quot;default&quot;,
+  &quot;statusPageUrl&quot;: &quot;http://192.168.1.10:3001/status/default&quot;,
+  &quot;dashboardUrl&quot;: &quot;http://192.168.1.10:3001&quot;,
+  &quot;hostPort&quot;: &quot;192.168.1.10:3001&quot;,
+  &quot;monitors&quot;: [
+    { &quot;key&quot;: &quot;plex&quot;, &quot;name&quot;: &quot;Plex&quot;, &quot;label&quot;: &quot;192.168.1.20:32400&quot; }
+  ]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td><code>false</code> hides the whole System Status section</td>
+</tr>
+<tr>
+<td><code>basePath</code></td>
+<td>string</td>
+<td>Proxy path in nginx (default <code>/kuma</code>)</td>
+</tr>
+<tr>
+<td><code>slug</code></td>
+<td>string</td>
+<td>Kuma public status page slug</td>
+</tr>
+<tr>
+<td><code>statusPageUrl</code> / <code>dashboardUrl</code></td>
+<td>string</td>
+<td>The two buttons in the status panel header</td>
+</tr>
+<tr>
+<td><code>hostPort</code></td>
+<td>string</td>
+<td>Kuma host:port — used by the Admin page to generate <code>nginx.conf</code></td>
+</tr>
+<tr>
+<td><code>monitors</code></td>
+<td>array</td>
+<td>Rows in the status strip, in display order. <code>key</code> is a stable id, <code>name</code> <strong>must match the monitor name in Kuma</strong>, <code>label</code> is shown under the name</td>
+</tr>
+</tbody>
+</table>
+<p>Matching: a Kuma monitor is matched to a config monitor by exact name
+first, then by substring. If a Kuma monitor has no match it is ignored;
+if a config monitor never appears in the feed its row stays blank.</p>
+<h2>The Admin page (admin.html)</h2>
+<p>A static page — no server, no login. Open it from the same folder as the
+dashboard (over HTTP, e.g. <code>python3 -m http.server 8080</code>, then
+<code>http://localhost:8080/admin.html</code>).</p>
+<ul>
+<li><strong>Loads</strong> <code>config/dashboard-config.json</code> (falls back to the built-in
+  example if the file can't be fetched).</li>
+<li><strong>Edits</strong> branding, weather, groups, tiles, hosts and Kuma monitors:
+  add / edit / delete / reorder (↑ ↓), enable/disable, and for tiles the
+  group, URL, icon, accent, badge, keywords, probe flag and all three
+  description variants.</li>
+<li><strong>Live preview</strong>: tile cards grouped in order, plus the generated JSON
+  (updates on every edit). <strong>Preview in dashboard</strong> saves the edits to
+  the browser only (<code>localStorage</code>) and opens <code>index.html?preview=1</code> — it
+  does <strong>not</strong> overwrite the shipped config file.</li>
+<li><strong>Validation</strong> before generating: duplicate ids (tiles + hosts share one
+  namespace), tiles pointing at unknown groups, bad URLs (must be
+  <code>http(s)://…</code> or empty), missing names, duplicate Kuma keys, weather
+  coordinates out of range. Errors are listed on the page; nothing is
+  generated until they are fixed.</li>
+<li><strong>Import</strong> a config JSON file (validated the same way) or <strong>Reset to
+  example</strong>.</li>
+</ul>
+<h3>Generated files</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Generated from</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dashboard-config.json</code></td>
+<td>Your edits, pretty-printed JSON</td>
+<td><code>config/</code> next to <code>index.html</code> — <strong>this is the file that populates the dashboard</strong></td>
+</tr>
+<tr>
+<td><code>nginx.conf</code></td>
+<td>Template with <code>proxy_pass http://&lt;kuma.hostPort&gt;/</code> substituted; if Kuma is disabled the <code>/kuma/</code> block is commented out with a note</td>
+<td>Next to <code>index.html</code> on the Docker host</td>
+</tr>
+<tr>
+<td><code>docker-compose.yml</code></td>
+<td>Template with your chosen port (<code>"8080:80"</code> by default)</td>
+<td>Next to <code>index.html</code> on the Docker host</td>
+</tr>
+<tr>
+<td><code>homelab-dashboard.zip</code></td>
+<td>Deploy pack: <code>index.html</code>, <code>admin.html</code>, <code>assets/</code>, <code>config/dashboard-config.json</code> (your edits), <code>nginx.conf</code>, <code>docker-compose.yml</code>, <code>README.md</code>, <code>docs/CONFIGURATION.html</code>, <code>LICENSE</code></td>
+<td>Unzip where you serve the dashboard. Built in the browser with JSZip (CDN) — if JSZip fails to load (offline), download the individual files instead</td>
+</tr>
+</tbody>
+</table>
+<p>All edits are local until you download — the Admin page never writes to
+the server. After replacing <code>config/dashboard-config.json</code>, just reload
+the dashboard; after replacing <code>index.html</code>/<code>assets/</code> on Docker, run
+<code>docker compose down &amp;&amp; docker compose up -d</code>.</p>
+<h2>How the dashboard loads the config</h2>
+<ol>
+<li><code>assets/js/config.js</code> runs first. It fetches <code>config/dashboard-config.json</code>.
+   If the URL has <code>?preview=1</code> and a preview was saved by the Admin page,
+   that preview wins. If the fetch fails, the embedded example config is used.</li>
+<li><code>dashboard.js</code> waits for the config, renders branding, groups, tiles and
+   hosts, then starts the clock, weather, search/filter, probe and tilt.</li>
+<li><code>theme.js</code> re-collects the per-theme descriptions after rendering
+   (<code>window.__refreshThemeCopy()</code>); the wording comes from the config's
+   <code>description</code> / <code>descriptionPlain</code> / <code>descriptionTamriel</code> fields, not
+   from hardcoded tables.</li>
+<li><code>status.js</code> builds the Kuma rows from <code>kuma.monitors</code> and polls the
+   <code>/kuma/</code> proxy every 60 seconds.</li>
+</ol>
+<h2>Migrating an existing (hardcoded) dashboard</h2>
+<p>If you already have a dashboard with tiles hardcoded in HTML:</p>
+<ol>
+<li>Copy your tile names, URLs, addresses and descriptions into
+   <code>config/dashboard-config.json</code> (or paste them into <code>admin.html</code>).</li>
+<li>Give every tile and host a stable lowercase <code>id</code>.</li>
+<li>Set <code>kuma.monitors</code> to the monitors on your Kuma status page, with
+   names matching Kuma exactly.</li>
+<li>Put your Kuma host in <code>kuma.hostPort</code> and regenerate <code>nginx.conf</code>
+   from the Admin page.</li>
+<li>If you used the original dashboard, your saved theme (localStorage key
+   <code>dcskells-theme</code>) is still honoured; new installs use <code>homelab-theme</code>.</li>
+</ol>
+<p class="muted"><a href="../index.html">&larr; Back to the dashboard</a> &middot; <a href="../admin.html">Open the Admin page</a></p>
+</main>
+</body>
+</html>

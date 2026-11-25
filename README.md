@@ -41,7 +41,7 @@ the tiles and generate the files for your own install — no HTML editing.
 ### Option B — edit the config file by hand
 
 Edit `config/dashboard-config.json` directly — see
-[docs/CONFIGURATION.md](docs/CONFIGURATION.md) for the schema — then
+[docs/CONFIGURATION.html](docs/CONFIGURATION.html) for the schema — then
 reload the dashboard. No build step.
 
 ## Project layout
@@ -59,7 +59,7 @@ assets/
 nginx.conf              nginx template — serves the site, proxies /kuma/ to Uptime Kuma
 docker-compose.yml      nginx:alpine serving the site on port 8080
 docs/
-  CONFIGURATION.md      Config schema, Admin page, and every generated file
+  CONFIGURATION.html      Config schema, Admin page, and every generated file
 ```
 
 **CSS load order matters** — `base → motion → glass → effects → status`,

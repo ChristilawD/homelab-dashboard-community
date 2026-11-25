@@ -412,7 +412,7 @@ function bindButtons(){
     }
     status('Building deploy pack…');
     var zip=new JSZip();
-    var textFiles=['index.html','admin.html','README.md','LICENSE','.gitignore','docker-compose.yml','nginx.conf','docs/CONFIGURATION.md',
+    var textFiles=['index.html','admin.html','README.md','LICENSE','.gitignore','docker-compose.yml','nginx.conf','docs/CONFIGURATION.html',
       'assets/css/base.css','assets/css/motion.css','assets/css/glass.css','assets/css/effects.css','assets/css/status.css','assets/css/themes.css','assets/css/admin.css',
       'assets/js/config.js','assets/js/theme.js','assets/js/dashboard.js','assets/js/status.js','assets/js/admin.js'];
     var binFiles=['assets/favicon.png','assets/favicon-32.png','assets/apple-touch-icon.png'];
