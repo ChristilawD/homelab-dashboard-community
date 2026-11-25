@@ -15,4 +15,5 @@ services:
       - ./admin.html:/usr/share/nginx/html/admin.html:ro
       - ./assets:/usr/share/nginx/html/assets:ro
       - ./config:/usr/share/nginx/html/config:ro
+      - ./docs:/usr/share/nginx/html/docs:ro
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
