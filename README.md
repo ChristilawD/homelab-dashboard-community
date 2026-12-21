@@ -6,7 +6,7 @@ and branding all come from one file, `config/dashboard-config.json`, and
 there is a built-in **Admin page (`admin.html`)** that lets you configure
 the tiles and generate the files for your own install — no HTML editing.
 
-![Themes](https://img.shields.io/badge/themes-cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave-blue)
+![Themes](https://img.shields.io/badge/themes-cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave%20%7C%20crawler-blue)
 
 ## What it looks like
 
@@ -15,9 +15,12 @@ the tiles and generate the files for your own install — no HTML editing.
   button that pings every service from your browser, and a 3D tilt effect.
 - **System Status strip** powered by Uptime Kuma: live state, response
   time, and the last 60 heartbeats (1 hour) per monitor.
-- **Weather** from Open-Meteo (no API key), clock, and five themes —
-  Cyberpunk (default), Tamriel, Midnight, Terminal, Synthwave — with
-  per-theme tile descriptions. Your theme choice is remembered.
+- **Weather** from Open-Meteo (no API key), clock, and six themes —
+  Cyberpunk (default), Tamriel, Midnight, Terminal, Synthwave, and
+  Crawler (a Dungeon Crawler Carl safe room: torch-lit stone, a System
+  announcement ticker, NEW ACHIEVEMENT! toast, Party Chat quotes, and
+  sneaky party regalia) — with per-theme tile descriptions. Your theme
+  choice is remembered.
 - **Hosts** section for the machines behind the services.
 
 ## Quick start
@@ -53,7 +56,9 @@ config/
   dashboard-config.json Tiles, groups, hosts, weather, branding, Kuma — THE file to edit
 assets/
   css/                  base, motion, glass, effects, status, themes, admin
-  js/                   config.js (loader), theme.js, dashboard.js (render + clock/weather/probe),
+  js/                   config.js (loader), theme.js (switcher + per-theme copy),
+                        crawler.js (Crawler ticker/toast/Party Chat/regalia),
+                        dashboard.js (render + clock/weather/probe),
                         status.js (Kuma feed), admin.js (configurator)
   favicon.png, favicon-32.png, apple-touch-icon.png
 nginx.conf              nginx template — serves the site, proxies /kuma/ to Uptime Kuma
@@ -65,7 +70,7 @@ docs/
 **CSS load order matters** — `base → motion → glass → effects → status`,
 with `themes.css` last so theme rules win. Don't reorder the `<link>` tags.
 Scripts are classic scripts (no modules), loaded at the end of `<body>`:
-`config.js` first, then `theme.js`, `dashboard.js`, `status.js`.
+`config.js` first, then `theme.js`, `crawler.js`, `dashboard.js`, `status.js`.
 
 ## Deploy (Docker Compose / nginx)
 
@@ -124,11 +129,21 @@ Set `"weather": { "enabled": false }` to hide the weather card.
 
 The active theme is the `data-theme` attribute on `<html>`; **Cyberpunk**
 is the default. The others — **Tamriel**, **Midnight**, **Terminal**,
-**Synthwave** — live in `assets/css/themes.css` as one block of CSS custom
-properties each. Tile descriptions are per-theme too: each tile has
-`description` (Cyberpunk), `descriptionPlain` (Midnight / Terminal /
-Synthwave) and `descriptionTamriel` — the plain/Tamriel variants fall back
-to `description` when omitted.
+**Synthwave**, **Crawler** — live in `assets/css/themes.css` as one block of
+CSS custom properties each. Tile descriptions are per-theme too: every
+theme can have its own descriptor (`descriptionCyberpunk`,
+`descriptionMidnight`, `descriptionTerminal`, `descriptionSynthwave`,
+`descriptionTamriel`, `descriptionCrawler`), each optional — a theme with
+no descriptor of its own falls back to the tile's default `description`
+(Midnight / Terminal / Synthwave first fall back to the legacy shared
+`descriptionPlain`, so older configs keep their wording). The shipped
+config is a minimal starter — one sample tile demonstrating the fields —
+ready to replace with your own services in the Admin page. The Crawler
+theme also renames the room (headings, stat labels, footer — the Kuma
+section becomes Party Status, Hosts become Party Members, and group
+sections become The System Watches, Dungeon Works, The Viewing Gallery
+by position) and adds its ticker, toast, Party Chat and regalia from
+`assets/js/crawler.js`.
 
 **To add a theme:** copy one `[data-theme="…"]` block in `themes.css` and
 change the values, add the name to the whitelist in the `<head>` boot script

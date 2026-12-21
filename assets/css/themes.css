@@ -19,6 +19,12 @@
      different size, colours, speed and horizon from Cyberpunk's.
    - Tamriel owns: mountain ridges + drifting mist + stone
      vignette (.tbg-tamriel). No scan, no grid, no neon.
+   - Crawler owns: dungeon stone wall + twin flickering torch
+     glows + floor shadow + vignette (.tbg-crawler), plus the
+     System announcement ticker, NEW ACHIEVEMENT! toast, Party
+     Chat quotes and party regalia (created by assets/js/theme.js,
+     shown only in this theme). Dungeon Crawler Carl safe-room
+     styling throughout.
    No non-Cyberpunk theme recolours or reuses a Cyberpunk layer.
 
    The active theme is `data-theme` on <html> (default cyberpunk).
@@ -47,6 +53,7 @@
 .ts-dot.d-terminal{background:#33ff66;border-color:#17572e}
 .ts-dot.d-synthwave{background:linear-gradient(90deg,#ff71ce,#ffc44d)}
 .ts-dot.d-tamriel{background:linear-gradient(135deg,#c9a86a 0%,#8fa8bf 55%,#3a4149 100%)}
+.ts-dot.d-crawler{background:linear-gradient(135deg,#f5c542 0%,#ff7ab8 55%,#37e0ff 100%)}
 @media(max-width:560px){.topbar .loc{display:none}.ts-label{display:none}}
 
 /* ============================================================
@@ -78,6 +85,7 @@ html[data-theme="midnight"] .tbg-midnight{display:block}
 html[data-theme="terminal"] .tbg-terminal{display:block}
 html[data-theme="synthwave"] .tbg-synthwave{display:block}
 html[data-theme="tamriel"] .tbg-tamriel{display:block}
+html[data-theme="crawler"] .tbg-crawler{display:block}
 
 /* ----- MIDNIGHT: calm night sky, stars, moon, soft horizon ----- */
 .tbg-midnight{background:linear-gradient(180deg,#060a13 0%,#0a0e16 42%,#0d1421 78%,#090e17 100%)}
@@ -154,6 +162,36 @@ html[data-theme="terminal"] body::after{display:block;content:"";opacity:.5;
 .tam-mist.m3{bottom:7%;opacity:.8;animation-duration:9s;animation-delay:-2s}
 @keyframes mistDrift{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
 .tam-vignette{position:absolute;inset:0;box-shadow:inset 0 0 150px rgba(0,0,0,.52),inset 0 -60px 90px rgba(0,0,0,.35)}
+
+/* ----- CRAWLER: dungeon stone, twin torches, floor shadow -----
+   Dungeon Crawler Carl safe room. Everything here lives ONLY
+   inside .tbg-crawler (display:none in every other theme), in
+   the fixed background layer behind the glass cards, at low
+   opacity so it never fights the text. Pure CSS, no images:
+   - Stone wall: offset brick courses from layered gradients.
+   - Torches: two amber glows high on the left/right walls,
+     flickering on offset periods so they never sync up.
+   - Floor: a dark warm gradient pooling at the bottom.
+   Under prefers-reduced-motion the flicker stops (see below,
+   plus the global rule in base.css). */
+.tbg-crawler{background:linear-gradient(180deg,#171208 0%,#0d0a08 46%,#090605 100%)}
+.crawl-stone{position:absolute;inset:0;opacity:.5;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 2px, transparent 2px 64px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.45) 0 2px, transparent 2px 128px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.45) 0 2px, transparent 2px 128px);
+  background-position:0 0,0 0,64px 32px;
+  background-size:auto,128px 64px,128px 64px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.35) 70%, transparent);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.35) 70%, transparent)}
+.crawl-torch{position:absolute;top:-6%;width:56vw;height:64vh;pointer-events:none;filter:blur(6px)}
+.crawl-torch.t1{left:-14%;background:radial-gradient(closest-side, rgba(255,170,60,.30), rgba(255,120,40,.13) 52%, transparent 74%);animation:crawlFlicker 3.7s ease-in-out infinite}
+.crawl-torch.t2{right:-14%;background:radial-gradient(closest-side, rgba(255,170,60,.26), rgba(255,120,40,.11) 52%, transparent 74%);animation:crawlFlicker 4.6s ease-in-out -1.9s infinite}
+@keyframes crawlFlicker{0%,100%{opacity:.82}18%{opacity:1}34%{opacity:.7}52%{opacity:.96}71%{opacity:.76}86%{opacity:.92}}
+.crawl-floor{position:absolute;left:0;right:0;bottom:0;height:36vh;
+  background:linear-gradient(to top, rgba(20,12,6,.88), rgba(20,12,6,.34) 55%, transparent)}
+.crawl-vignette{position:absolute;inset:0;box-shadow:inset 0 0 170px rgba(0,0,0,.66),inset 0 -70px 100px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.crawl-torch{animation:none !important}}
 
 /* ============================================================
    GENERIC RE-SKIN — glass surfaces for every non-Cyberpunk
@@ -324,3 +362,104 @@ html[data-theme="tamriel"]{
 html[data-theme="tamriel"] body{background:linear-gradient(180deg,#1e2228 0%,#171a1e 62%,#121418 100%)}
 html[data-theme="tamriel"] body::before{background:radial-gradient(860px 480px at 80% -10%, rgba(201,168,106,.07), transparent 60%),radial-gradient(720px 460px at -8% 20%, rgba(143,168,191,.06), transparent 60%)}
 html[data-theme="tamriel"] h1{letter-spacing:.04em}
+
+/* ===== CRAWLER — Dungeon Crawler Carl safe room: dungeon stone,
+   torch amber, loot gold, System cyan, Princess Donut pink ===== */
+html[data-theme="crawler"]{
+  color-scheme:dark;
+  --bg:#0d0a08; --bg2:#14100c; --panel:#1a1512; --panel2:#221b16;
+  --line:#3a2c1c; --line-bright:rgba(245,197,66,.30);
+  --cyan:#37e0ff; --magenta:#ff7ab8; --yellow:#f5c542; --green:#46c07a; --red:#e23b3b;
+  --text:#f2e8d8; --muted:#b8a88e; --muted2:#7d6f5a;
+  --font-d:'Bebas Neue','Arial Narrow',sans-serif;
+  --glass-bg:rgba(22,17,13,.86); --glass-bg2:rgba(34,27,20,.80);
+  --glass-border:rgba(245,197,66,.30); --glass-hi:rgba(255,220,160,.12);
+  --glass-bf:blur(12px) saturate(95%) brightness(1.02);
+  --glass-bf-hover:blur(14px) saturate(105%) brightness(1.05);
+  --shadow-soft:rgba(0,0,0,.55);
+  --card-text:#d8c9ae; --card-ts:0 1px 6px rgba(0,0,0,.6); --bad-text:#ff9a8a;
+  --row-bg:rgba(0,0,0,.32); --pill-bg:rgba(0,0,0,.32); --hb-idle:#3a2f22;
+  --on-accent:#1a1206; --solid-text:#0d1a10;
+  --glow-cy:rgba(55,224,255,.38); --glow-mg:rgba(255,122,184,.38);
+}
+html[data-theme="crawler"] body{background:linear-gradient(180deg,#14100c 0%,#0d0a08 55%,#080605 100%);padding-bottom:44px}
+html[data-theme="crawler"] body::before{background:radial-gradient(860px 480px at 12% -6%, rgba(255,170,60,.10), transparent 60%),radial-gradient(860px 480px at 88% -6%, rgba(255,170,60,.08), transparent 60%),radial-gradient(720px 460px at 50% 30%, rgba(55,224,255,.04), transparent 62%)}
+html[data-theme="crawler"] h1{letter-spacing:.05em;animation:crawlTitleFlicker 6.5s ease-in-out infinite}
+@keyframes crawlTitleFlicker{0%,100%{text-shadow:0 0 26px rgba(255,170,60,.22)}46%{text-shadow:0 0 34px rgba(255,170,60,.34)}58%{text-shadow:0 0 22px rgba(255,170,60,.16)}72%{text-shadow:0 0 30px rgba(255,170,60,.28)}}
+@media (prefers-reduced-motion:reduce){html[data-theme="crawler"] h1{animation:none !important}}
+/* Loot-box framing: a fine inner gold rule inside every card,
+   like the trim on a loot box lid. Hover keeps the generic
+   re-skin glow (its selector out-specifies this one). */
+html[data-theme="crawler"] .card{box-shadow:inset 0 0 0 1px rgba(245,197,66,.16), inset 0 1px 0 var(--glass-hi), 0 14px 30px var(--shadow-soft)}
+html[data-theme="crawler"] .kuma-panel{box-shadow:inset 0 0 0 1px rgba(245,197,66,.16), inset 0 1px 0 var(--glass-hi), 0 14px 30px var(--shadow-soft)}
+/* Variant tints, dungeon-strength: the generic green card wash
+   read minty and loud over warm stone glass (the Uptime Kuma
+   panel gave it away), so in Crawler the green variant dresses
+   as a plain System-blue card instead — gold frame, cyan icon
+   and address, like its neighbours. Pink mixes thinner; gold
+   (yl) already belongs here and keeps the generic wash. */
+html[data-theme="crawler"] .card.gn{background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));border-color:var(--glass-border)}
+html[data-theme="crawler"] .card.gn .icon{color:var(--cyan);border-color:color-mix(in srgb, var(--cyan) 42%, transparent)}
+html[data-theme="crawler"] .card.gn .addr{color:var(--cyan)}
+html[data-theme="crawler"] .card.mg{background:linear-gradient(160deg, color-mix(in srgb, var(--magenta) 7%, var(--glass-bg2)), var(--glass-bg));border-color:color-mix(in srgb, var(--magenta) 32%, transparent)}
+/* A fallen party member: the row itself carries the alarm. */
+html[data-theme="crawler"] .krow:has(.st.down){border-color:rgba(226,59,59,.55);box-shadow:inset 3px 0 0 var(--red)}
+/* System announcement ticker — created by theme.js, Crawler only.
+   The html:not gate is belt-and-braces: even if the element
+   exists in the DOM, no other theme can ever show it. */
+.crawl-ticker{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 16px;background:rgba(10,8,6,.92);border-top:1px solid rgba(245,197,66,.45);
+  font-family:var(--font-m);font-size:12px;letter-spacing:.04em;color:var(--cyan);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html:not([data-theme="crawler"]) .crawl-ticker{display:none !important}
+.crawl-ticker .ct-tag{flex:none;color:var(--yellow);font-weight:700;letter-spacing:.14em}
+.crawl-ticker .ct-msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* NEW ACHIEVEMENT! toast — created by theme.js, Crawler only. */
+.crawl-toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-16px);z-index:70;max-width:min(520px,92vw);
+  padding:14px 20px 12px;background:linear-gradient(160deg, rgba(38,29,20,.97), rgba(20,15,11,.97));
+  border:1px solid rgba(245,197,66,.65);box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 18px 44px rgba(0,0,0,.65), 0 0 32px rgba(245,197,66,.18);
+  text-align:center;opacity:0;pointer-events:none;transition:opacity .35s ease, transform .35s ease}
+html:not([data-theme="crawler"]) .crawl-toast{display:none !important}
+.crawl-toast.show{opacity:1;transform:translate(-50%,0)}
+.crawl-toast .ct-head{font-family:var(--font-d);font-size:24px;letter-spacing:.12em;color:var(--yellow);text-shadow:0 0 18px rgba(245,197,66,.45)}
+.crawl-toast .ct-body{margin-top:4px;font-family:var(--font-m);font-size:12.5px;line-height:1.55;color:var(--text)}
+@media (prefers-reduced-motion:reduce){.crawl-toast{transition:none}}
+/* Sneaky party regalia — created by theme.js, Crawler only:
+   Carl's heart boxers draped over the weather card corner,
+   swaying gently, and Princess Donut's crest sealed onto the
+   Party Status panel. Hover either for the System's comment. */
+html[data-theme="crawler"] .hero{position:relative}
+.crawl-crest-host{position:relative}
+.crawl-boxers{position:absolute;top:-16px;right:20px;width:64px;z-index:5;transform-origin:50% 0;
+  animation:crawlSway 5.5s ease-in-out infinite alternate;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.crawl-boxers svg,.crawl-donut svg{display:block;width:100%;height:auto}
+@keyframes crawlSway{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+/* The crest lives on the panel's parent section, not the panel
+   itself: .kuma-panel has a clip-path chamfer that would crop
+   anything hanging over its edge. theme.js sets its top from
+   the panel's offset so it still seals the panel corner. */
+.crawl-donut{position:absolute;top:0;right:18px;width:58px;z-index:5;transform:rotate(8deg);
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+html:not([data-theme="crawler"]) .crawl-boxers,
+html:not([data-theme="crawler"]) .crawl-donut{display:none !important}
+@media(max-width:640px){.crawl-boxers{width:50px;right:10px}.crawl-donut{width:46px;right:10px}}
+@media (prefers-reduced-motion:reduce){.crawl-boxers{animation:none !important}}
+/* Party Chat — rotating character quotes, created by theme.js,
+   Crawler only. Styled like the in-dungeon chat log: chamfered
+   panel, mono header, speaker-coloured names. Click advances. */
+.crawl-quotes{margin-top:30px;padding:16px 20px 18px;cursor:pointer;
+  background:linear-gradient(160deg, var(--glass-bg2), var(--glass-bg));
+  border:1px solid var(--glass-border);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+  box-shadow:inset 0 0 0 1px rgba(245,197,66,.16), inset 0 1px 0 var(--glass-hi), 0 14px 30px var(--shadow-soft);
+  -webkit-backdrop-filter:var(--glass-bf);backdrop-filter:var(--glass-bf)}
+html:not([data-theme="crawler"]) .crawl-quotes{display:none !important}
+.cq-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  font-family:var(--font-m);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.cq-head .cq-hint{color:var(--muted2);letter-spacing:.14em;font-size:10px}
+.cq-body{margin-top:10px;min-height:52px;transition:opacity .25s ease}
+.cq-body.fading{opacity:0}
+.cq-who{font-family:var(--font-m);font-size:12.5px;font-weight:700;letter-spacing:.06em}
+.cq-chan{font-family:var(--font-m);font-size:12px;color:var(--muted2)}
+.cq-text{display:block;margin-top:4px;font-size:17px;line-height:1.5;color:var(--text)}
+@media (prefers-reduced-motion:reduce){.cq-body{transition:none}}

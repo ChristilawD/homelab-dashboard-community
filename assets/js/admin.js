@@ -184,7 +184,7 @@ function renderBranding(){
     field('LAN subnet label', b.lanSubnet, "Admin.set('branding','lanSubnet',this.value)")+
     field('Location label', b.locationLabel, "Admin.set('branding','locationLabel',this.value)")+
     '<label>Default theme<select onchange="Admin.set(\'branding\',\'defaultTheme\',this.value)">'+
-      ['cyberpunk','tamriel','midnight','terminal','synthwave'].map(function(t){
+      ['cyberpunk','tamriel','midnight','terminal','synthwave','crawler'].map(function(t){
         return '<option value="'+t+'"'+(b.defaultTheme===t?' selected':'')+'>'+t+'</option>';
       }).join('')+'</select></label>'+
     textField('Subtitle (hero text)', b.subtitle, "Admin.set('branding','subtitle',this.value)")+
@@ -267,9 +267,14 @@ function renderTiles(){
       +field('Search keywords', t.keywords, "Admin.setTile("+i+",'keywords',this.value)")
       +field('Note for no-URL cards (HTML allowed)', t.openHtml, "Admin.setTile("+i+",'openHtml',this.value)")
       +'</div>'
-      +textField('Description', t.description, "Admin.setTile("+i+",'description',this.value)")
-      +textField('Description — plain themes (Midnight / Terminal / Synthwave)', t.descriptionPlain, "Admin.setTile("+i+",'descriptionPlain',this.value)")
+      +textField('Description (default — themes without their own use this)', t.description, "Admin.setTile("+i+",'description',this.value)")
+      +textField('Description — Cyberpunk theme (optional)', t.descriptionCyberpunk, "Admin.setTile("+i+",'descriptionCyberpunk',this.value)")
+      +textField('Description — Midnight theme (optional)', t.descriptionMidnight, "Admin.setTile("+i+",'descriptionMidnight',this.value)")
+      +textField('Description — Terminal theme (optional)', t.descriptionTerminal, "Admin.setTile("+i+",'descriptionTerminal',this.value)")
+      +textField('Description — Synthwave theme (optional)', t.descriptionSynthwave, "Admin.setTile("+i+",'descriptionSynthwave',this.value)")
       +textField('Description — Tamriel theme (optional)', t.descriptionTamriel, "Admin.setTile("+i+",'descriptionTamriel',this.value)")
+      +textField('Description — Crawler theme (optional)', t.descriptionCrawler, "Admin.setTile("+i+",'descriptionCrawler',this.value)")
+      +textField('Description — plain themes, legacy fallback (Midnight / Terminal / Synthwave)', t.descriptionPlain, "Admin.setTile("+i+",'descriptionPlain',this.value)")
       +'</div>';
   }).join('');
 }
@@ -284,9 +289,14 @@ function renderHosts(){
       +field('Name', h.name, "Admin.setHost("+i+",'name',this.value)")
       +field('Info line (IP · ssh …)', h.info, "Admin.setHost("+i+",'info',this.value)")
       +'</div>'
-      +textField('Description', h.description, "Admin.setHost("+i+",'description',this.value)")
-      +textField('Description — plain themes', h.descriptionPlain, "Admin.setHost("+i+",'descriptionPlain',this.value)")
+      +textField('Description (default — themes without their own use this)', h.description, "Admin.setHost("+i+",'description',this.value)")
+      +textField('Description — Cyberpunk theme (optional)', h.descriptionCyberpunk, "Admin.setHost("+i+",'descriptionCyberpunk',this.value)")
+      +textField('Description — Midnight theme (optional)', h.descriptionMidnight, "Admin.setHost("+i+",'descriptionMidnight',this.value)")
+      +textField('Description — Terminal theme (optional)', h.descriptionTerminal, "Admin.setHost("+i+",'descriptionTerminal',this.value)")
+      +textField('Description — Synthwave theme (optional)', h.descriptionSynthwave, "Admin.setHost("+i+",'descriptionSynthwave',this.value)")
       +textField('Description — Tamriel theme (optional)', h.descriptionTamriel, "Admin.setHost("+i+",'descriptionTamriel',this.value)")
+      +textField('Description — Crawler theme (optional)', h.descriptionCrawler, "Admin.setHost("+i+",'descriptionCrawler',this.value)")
+      +textField('Description — plain themes, legacy fallback (Midnight / Terminal / Synthwave)', h.descriptionPlain, "Admin.setHost("+i+",'descriptionPlain',this.value)")
       +'</div>';
   }).join('');
 }
@@ -347,11 +357,11 @@ function bindButtons(){
     renderGroups(); renderTiles(); renderPreview();
   });
   $('btnAddTile').addEventListener('click', function(){
-    cfg.tiles.push({id: uid('tile'), group: (cfg.groups[0]||{}).id || '', name: 'New service', url: '', address: '', description: '', descriptionPlain: '', descriptionTamriel: '', icon: 'layers', accent: '', badge: '', keywords: '', enabled: true, probe: false});
+    cfg.tiles.push({id: uid('tile'), group: (cfg.groups[0]||{}).id || '', name: 'New service', url: '', address: '', description: '', descriptionCyberpunk: '', descriptionMidnight: '', descriptionTerminal: '', descriptionSynthwave: '', descriptionTamriel: '', descriptionCrawler: '', descriptionPlain: '', icon: 'layers', accent: '', badge: '', keywords: '', enabled: true, probe: false});
     renderTiles(); renderPreview();
   });
   $('btnAddHost').addEventListener('click', function(){
-    cfg.hosts.push({id: uid('host'), name: 'New host', info: '', description: '', descriptionPlain: '', descriptionTamriel: ''});
+    cfg.hosts.push({id: uid('host'), name: 'New host', info: '', description: '', descriptionCyberpunk: '', descriptionMidnight: '', descriptionTerminal: '', descriptionSynthwave: '', descriptionTamriel: '', descriptionCrawler: '', descriptionPlain: ''});
     renderHosts(); renderPreview();
   });
   $('btnAddMonitor').addEventListener('click', function(){
@@ -414,7 +424,7 @@ function bindButtons(){
     var zip=new JSZip();
     var textFiles=['index.html','admin.html','README.md','LICENSE','.gitignore','docker-compose.yml','nginx.conf','docs/CONFIGURATION.html',
       'assets/css/base.css','assets/css/motion.css','assets/css/glass.css','assets/css/effects.css','assets/css/status.css','assets/css/themes.css','assets/css/admin.css',
-      'assets/js/config.js','assets/js/theme.js','assets/js/dashboard.js','assets/js/status.js','assets/js/admin.js'];
+      'assets/js/config.js','assets/js/theme.js','assets/js/crawler.js','assets/js/dashboard.js','assets/js/status.js','assets/js/admin.js'];
     var binFiles=['assets/favicon.png','assets/favicon-32.png','assets/apple-touch-icon.png'];
     var jobs=textFiles.map(function(p){
       return fetch(p).then(function(r){ if(!r.ok) throw new Error(p+' ('+r.status+')'); return r.text(); })

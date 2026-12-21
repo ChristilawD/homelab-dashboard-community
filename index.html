@@ -12,7 +12,7 @@
 -->
 <html lang="en" data-theme="cyberpunk">
 <head>
-<script>(function(){try{var t=localStorage.getItem('homelab-theme')||localStorage.getItem('dcskells-theme');if(t&&/^(cyberpunk|midnight|terminal|synthwave|tamriel)$/.test(t)){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('homelab-theme');if(t&&/^(cyberpunk|midnight|terminal|synthwave|tamriel|crawler)$/.test(t)){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
@@ -24,7 +24,7 @@
 <title>Homelab Command</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&family=Cinzel:wght@500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css"/>
 <link rel="stylesheet" href="assets/css/motion.css"/>
 <link rel="stylesheet" href="assets/css/glass.css"/>
@@ -81,6 +81,7 @@
 <div class="tbg tbg-terminal" aria-hidden="true"><div class="term-glow"></div><div class="term-vignette"></div></div>
 <div class="tbg tbg-synthwave" aria-hidden="true"><div class="sw-stars"></div><div class="sw-sun"></div><div class="sw-mountains" aria-hidden="true"></div><div class="sw-grid"></div></div>
 <div class="tbg tbg-tamriel" aria-hidden="true"><div class="tam-skyglow"></div><svg class="tam-mountains" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" focusable="false" aria-hidden="true"><path d="M0 252 L170 138 L330 208 L510 108 L690 188 L870 88 L1050 178 L1230 118 L1440 198 L1440 420 L0 420 Z" fill="#313a44" opacity=".55"/><path d="M510 108 L545 132 L510 142 L478 128 Z M870 88 L905 114 L868 124 L838 108 Z M170 138 L195 158 L168 166 L146 154 Z" fill="#d8dee6" opacity=".5"/><path d="M0 302 L220 192 L400 262 L620 172 L820 252 L1020 162 L1220 242 L1440 192 L1440 420 L0 420 Z" fill="#232a32"/><path d="M0 352 L260 262 L520 322 L780 252 L1040 312 L1440 272 L1440 420 L0 420 Z" fill="#15181d"/></svg><div class="tam-mist m1"></div><div class="tam-mist m2"></div><div class="tam-mist m3"></div><div class="tam-vignette"></div></div>
+<div class="tbg tbg-crawler" aria-hidden="true"><div class="crawl-stone"></div><div class="crawl-torch t1"></div><div class="crawl-torch t2"></div><div class="crawl-floor"></div><div class="crawl-vignette"></div></div>
 <div class="wrap">
 
   <div class="topbar">
@@ -95,6 +96,7 @@
         <button type="button" class="ts-btn" data-theme-btn="midnight" aria-pressed="false"><span class="ts-dot d-midnight"></span>Midnight</button>
         <button type="button" class="ts-btn" data-theme-btn="terminal" aria-pressed="false"><span class="ts-dot d-terminal"></span>Terminal</button>
         <button type="button" class="ts-btn" data-theme-btn="synthwave" aria-pressed="false"><span class="ts-dot d-synthwave"></span>Synthwave</button>
+        <button type="button" class="ts-btn" data-theme-btn="crawler" aria-pressed="false"><span class="ts-dot d-crawler"></span>Crawler</button>
       </div>
     </div>
   </div>
@@ -184,6 +186,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/theme.js"></script>
+<script src="assets/js/crawler.js"></script>
 <script src="assets/js/dashboard.js"></script>
 <script src="assets/js/status.js"></script>
 

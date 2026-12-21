@@ -13,25 +13,39 @@
   function setText(id, txt){ var n=el(id); if(n && txt!=null) n.textContent=txt; }
   function setHtml(id, html){ var n=el(id); if(n && html!=null) n.innerHTML=html; }
 
+  /* Per-theme descriptor attributes for a tile/host: one
+     data-copy-<theme> per description<Theme> field present,
+     plus the legacy shared data-copy-plain. theme.js picks
+     the active theme's descriptor, else plain (Midnight /
+     Terminal / Synthwave), else the default description. */
+  function copyAttrs(item){
+    var out='';
+    ['Cyberpunk','Midnight','Terminal','Synthwave','Tamriel','Crawler'].forEach(function(th){
+      var v=item['description'+th];
+      if (v) out += ' data-copy-'+th.toLowerCase()+'="' + esc(v) + '"';
+    });
+    if (item.descriptionPlain) out += ' data-copy-plain="' + esc(item.descriptionPlain) + '"';
+    return out;
+  }
+
   /* ---- Render the dashboard from config ------------------- */
   function tileHtml(t, keyNum){
     var icon = window.homelabIcon ? window.homelabIcon(t.icon, t.iconSvg) : '';
     var accent = t.accent ? ' ' + esc(t.accent) : '';
-    var plain = esc(t.descriptionPlain || t.description || '');
-    var tam = esc(t.descriptionTamriel || t.description || '');
+    var attrs = copyAttrs(t);
     var desc = t.description || '';
     var keywords = esc((t.keywords || '') + ' ' + (t.name || ''));
     if (t.url) {
       return '<a class="card' + accent + '" data-name="' + keywords + '" data-url="' + esc(t.url) + '" href="' + esc(t.url) + '" target="_blank" rel="noopener">'
         + '<div class="card-top"><div class="icon">' + icon + '</div><span class="status"><span class="sdot"></span><span class="stxt">—</span></span></div>'
-        + '<h3>' + esc(t.name) + '</h3><p data-copy="' + esc(t.id) + '" data-copy-plain="' + plain + '" data-copy-tamriel="' + tam + '">' + desc + '</p>'
+        + '<h3>' + esc(t.name) + '</h3><p data-copy="' + esc(t.id) + '" ' + attrs + '>' + desc + '</p>'
         + '<div class="openrow"><span class="addr">' + esc(t.address || t.url) + '</span><span class="key">' + keyNum + '</span></div></a>';
     }
     var badge = t.badge ? '<span class="badge">' + esc(t.badge) + '</span>' : '';
     var open = t.openHtml ? '<span class="open">' + t.openHtml + '</span>' : '';
     return '<div class="card' + accent + ' disabled" data-name="' + keywords + '">'
       + '<div class="card-top"><div class="icon">' + icon + '</div>' + badge + '</div>'
-      + '<h3>' + esc(t.name) + '</h3><p data-copy="' + esc(t.id) + '" data-copy-plain="' + plain + '" data-copy-tamriel="' + tam + '">' + desc + '</p>'
+      + '<h3>' + esc(t.name) + '</h3><p data-copy="' + esc(t.id) + '" ' + attrs + '>' + desc + '</p>'
       + '<div class="openrow"><span class="addr">' + esc(t.address || '') + '</span>' + open + '</div></div>';
   }
 
@@ -84,7 +98,7 @@
       (cfg.hosts || []).forEach(function(host){
         if (host.enabled === false) return;
         hh += '<div class="host"><div class="hn">' + esc(host.name) + '</div><div class="hi">' + esc(host.info || '') + '</div>'
-          + '<p data-copy="' + esc(host.id) + '" data-copy-plain="' + esc(host.descriptionPlain || host.description || '') + '" data-copy-tamriel="' + esc(host.descriptionTamriel || host.description || '') + '">' + (host.description || '') + '</p></div>';
+          + '<p data-copy="' + esc(host.id) + '" ' + copyAttrs(host) + '>' + (host.description || '') + '</p></div>';
       });
       hostsEl.innerHTML = hh;
     }
@@ -97,7 +111,7 @@
     // Per-theme copy + default theme (only when nothing saved).
     if (window.__refreshThemeCopy) window.__refreshThemeCopy();
     try {
-      var saved = localStorage.getItem('homelab-theme') || localStorage.getItem('dcskells-theme');
+      var saved = localStorage.getItem('homelab-theme');
       if (!saved && b.defaultTheme && window.__applyTheme) window.__applyTheme(b.defaultTheme, false);
     } catch (e) {}
     return cfg;
