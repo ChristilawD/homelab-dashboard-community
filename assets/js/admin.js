@@ -434,6 +434,12 @@ function bindButtons(){
       jobs.push(fetch(p).then(function(r){ if(!r.ok) throw new Error(p+' ('+r.status+')'); return r.blob(); })
         .then(function(b){ zip.file(p, b); }));
     });
+    /* Crawler quotes ride along if present; the theme falls back
+       to its built-in set without them, so a miss is not fatal. */
+    jobs.push(fetch('config/crawler-quotes.json')
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(t){ zip.file('config/crawler-quotes.json', t); })
+      .catch(function(){}));
     Promise.all(jobs).then(function(){
       zip.file('config/dashboard-config.json', JSON.stringify(cfg, null, 2));
       zip.file('nginx.conf', generateNginx(cfg));

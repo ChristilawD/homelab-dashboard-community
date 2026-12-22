@@ -67,6 +67,7 @@ index.html              Dashboard shell — structure only; tiles render from co
 admin.html              Admin configurator page (no server, no login — LAN only)
 config/
   dashboard-config.json Tiles, groups, hosts, weather, branding, Kuma — THE file to edit
+  crawler-quotes.json  Crawler theme Party Chat quotes + System ticker lines (editable)
 assets/
   css/                  base, motion, glass, effects, status, themes, admin
   js/                   config.js (loader), theme.js (switcher + per-theme copy),
@@ -156,7 +157,10 @@ theme also renames the room (headings, stat labels, footer — the Kuma
 section becomes Party Status, Hosts become Party Members, and group
 sections become The System Watches, Dungeon Works, The Viewing Gallery
 by position) and adds its ticker, toast, Party Chat and regalia from
-`assets/js/crawler.js`.
+`assets/js/crawler.js`. The Party Chat quotes and System ticker
+lines live in **`config/crawler-quotes.json`** — edit that file to add
+your own lines or remove the spicy ones; no JavaScript required.
+Delete the file and the theme falls back to a small built-in set.
 
 **To add a theme:** copy one `[data-theme="…"]` block in `themes.css` and
 change the values, add the name to the whitelist in the `<head>` boot script
