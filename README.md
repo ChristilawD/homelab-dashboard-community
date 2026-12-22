@@ -8,9 +8,10 @@ the tiles and generate the files for your own install — no HTML editing.
 
 ![Themes](https://img.shields.io/badge/themes-cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave%20%7C%20crawler-blue)
 
-📚 **Expanded docs live in the [project Wiki](https://github.com/ChristilawD/homelab-dashboard-community/wiki)** —
+📚 **Expanded docs live in [`docs/wiki/`](docs/wiki/Home.md)** (also
+linked from the [project Wiki](https://github.com/ChristilawD/homelab-dashboard-community/wiki)) —
 deployment, configuration, customization, reverse-proxy/auth options,
-and troubleshooting. This README is the quick start; the Wiki is the
+and troubleshooting. This README is the quick start; the docs are the
 deep dive. (Index at the bottom of this file.)
 
 > ⚠️ **Internal LAN use only — there is no authentication.** Neither the
@@ -207,19 +208,20 @@ the shipped config file. Edits are local until you download.
 
 ## Documentation
 
-This README is the quick start. The **[project Wiki](https://github.com/ChristilawD/homelab-dashboard-community/wiki)**
-has the expanded guides:
+This README is the quick start. The expanded guides live in
+**[`docs/wiki/`](docs/wiki/Home.md)**, versioned with the code (the
+[project Wiki](https://github.com/ChristilawD/homelab-dashboard-community/wiki)
+points here too):
 
-- [Deployment Guide](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Deployment-Guide) — Docker, nginx, Caddy, updating safely
-- [Configuration Guide](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Configuration-Guide) — every config field explained
-- [Admin Page](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Admin-Page) — the built-in configurator in depth
-- [Uptime Kuma Integration](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Uptime-Kuma-Integration) — status strip setup and the `/kuma/` proxy
-- [Customization Cookbook](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Customization-Cookbook) — themes, per-theme copy, Crawler quotes, adding your own theme
-- [Reverse Proxy & Remote Access](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Reverse-Proxy-and-Remote-Access) — auth options, VPN, why never to expose it bare
-- [Troubleshooting & FAQ](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Troubleshooting-and-FAQ) — blank page, stale config, tiles showing DOWN, and the rest
+- [Deployment Guide](docs/wiki/Deployment-Guide.md) — Docker, nginx, Caddy, updating safely
+- [Configuration Guide](docs/wiki/Configuration-Guide.md) — every config field explained
+- [Admin Page](docs/wiki/Admin-Page.md) — the built-in configurator in depth
+- [Uptime Kuma Integration](docs/wiki/Uptime-Kuma-Integration.md) — status strip setup and the `/kuma/` proxy
+- [Customization Cookbook](docs/wiki/Customization-Cookbook.md) — themes, per-theme copy, Crawler quotes, adding your own theme
+- [Reverse Proxy & Remote Access](docs/wiki/Reverse-Proxy-and-Remote-Access.md) — auth options, VPN, why never to expose it bare
+- [Troubleshooting & FAQ](docs/wiki/Troubleshooting-and-FAQ.md) — blank page, stale config, tiles showing DOWN, and the rest
 
-The wiki source also lives in this repo under
-[`docs/wiki/`](docs/wiki/Home.md), versioned with the code.
+
 
 ## License
 
