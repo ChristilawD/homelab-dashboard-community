@@ -8,7 +8,20 @@ the tiles and generate the files for your own install — no HTML editing.
 
 ![Themes](https://img.shields.io/badge/themes-cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave%20%7C%20crawler-blue)
 
+> ⚠️ **Internal LAN use only — there is no authentication.** Neither the
+> dashboard nor the Admin page has a login. Anyone who can reach the page
+> can view your service map and open the configurator. Keep it on your
+> home network and do not port-forward it to the internet. If you want a
+> login in front of it, put one at your reverse proxy (basic auth,
+> Authelia/Authentik, …) or reach it over a VPN — the dashboard itself
+> deliberately has none.
+
 ## What it looks like
+
+![Crawler theme — Safe Room Crawler Command](docs/screenshots/dashboard-crawler.png)
+
+*The Crawler theme, fresh install with the sample tile. Your services,
+groups, hosts and weather replace the placeholders via `admin.html`.*
 
 - **Service tiles** in groups (Monitoring, Infrastructure, Media…), with
   search, category filters, number-key launch (1–9, 0), a **Probe all**
