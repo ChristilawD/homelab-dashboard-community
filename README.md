@@ -8,6 +8,11 @@ the tiles and generate the files for your own install — no HTML editing.
 
 ![Themes](https://img.shields.io/badge/themes-cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave%20%7C%20crawler-blue)
 
+📚 **Expanded docs live in the [project Wiki](https://github.com/ChristilawD/homelab-dashboard-community/wiki)** —
+deployment, configuration, customization, reverse-proxy/auth options,
+and troubleshooting. This README is the quick start; the Wiki is the
+deep dive. (Index at the bottom of this file.)
+
 > ⚠️ **Internal LAN use only — there is no authentication.** Neither the
 > dashboard nor the Admin page has a login. Anyone who can reach the page
 > can view your service map and open the configurator. Keep it on your
@@ -199,6 +204,22 @@ the shipped config file. Edits are local until you download.
   editing, but preview the dashboard over HTTP).
 - Tile descriptions are admin-authored HTML in the config — only put
   descriptions you wrote yourself in there.
+
+## Documentation
+
+This README is the quick start. The **[project Wiki](https://github.com/ChristilawD/homelab-dashboard-community/wiki)**
+has the expanded guides:
+
+- [Deployment Guide](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Deployment-Guide) — Docker, nginx, Caddy, updating safely
+- [Configuration Guide](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Configuration-Guide) — every config field explained
+- [Admin Page](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Admin-Page) — the built-in configurator in depth
+- [Uptime Kuma Integration](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Uptime-Kuma-Integration) — status strip setup and the `/kuma/` proxy
+- [Customization Cookbook](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Customization-Cookbook) — themes, per-theme copy, Crawler quotes, adding your own theme
+- [Reverse Proxy & Remote Access](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Reverse-Proxy-and-Remote-Access) — auth options, VPN, why never to expose it bare
+- [Troubleshooting & FAQ](https://github.com/ChristilawD/homelab-dashboard-community/wiki/Troubleshooting-and-FAQ) — blank page, stale config, tiles showing DOWN, and the rest
+
+The wiki source also lives in this repo under
+[`docs/wiki/`](docs/wiki/Home.md), versioned with the code.
 
 ## License
 
