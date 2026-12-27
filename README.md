@@ -161,13 +161,13 @@ Set `"weather": { "enabled": false }` to hide the weather card.
 
 ## Themes
 
-The active theme is the `data-theme` attribute on `<html>`; **Cyberpunk**
-is the default. The others — **Tamriel**, **Midnight**, **Terminal**,
-**Synthwave**, **Crawler** — live in `assets/css/themes.css` as one block of
+The active theme is the `data-theme` attribute on `<html>`; **Crawler**
+is the default. The others — **Cyberpunk**, **Tamriel**, **Midnight**,
+**Terminal**, **Synthwave** — live in `assets/css/themes.css` as one block of
 CSS custom properties each. Tile descriptions are per-theme too: every
-theme can have its own descriptor (`descriptionCyberpunk`,
-`descriptionMidnight`, `descriptionTerminal`, `descriptionSynthwave`,
-`descriptionTamriel`, `descriptionCrawler`), each optional — a theme with
+theme can have its own descriptor (`descriptionCrawler`,
+`descriptionCyberpunk`, `descriptionMidnight`, `descriptionTerminal`,
+`descriptionSynthwave`, `descriptionTamriel`), each optional — a theme with
 no descriptor of its own falls back to the tile's default `description`
 (Midnight / Terminal / Synthwave first fall back to the legacy shared
 `descriptionPlain`, so older configs keep their wording). The shipped
