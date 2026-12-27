@@ -231,4 +231,7 @@ The Crawler theme is an unofficial fan tribute. Short quotes and character
 names from *Dungeon Crawler Carl* belong to Matt Dinniman and are not covered
 by this project's MIT license; this project is not affiliated with or endorsed
 by the author or his publishers. The ticker and achievement lines are original
-pastiche written for this dashboard.
+pastiche written for this dashboard. Likewise, the Tamriel theme is an
+unofficial Elder Scrolls-inspired tribute (Tamriel and The Elder Scrolls belong
+to Bethesda); the Cyberpunk, Midnight, Terminal, and Synthwave themes are
+generic genre styling with no third-party assets.
