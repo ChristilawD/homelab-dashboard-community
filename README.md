@@ -226,3 +226,9 @@ points here too):
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+The Crawler theme is an unofficial fan tribute. Short quotes and character
+names from *Dungeon Crawler Carl* belong to Matt Dinniman and are not covered
+by this project's MIT license; this project is not affiliated with or endorsed
+by the author or his publishers. The ticker and achievement lines are original
+pastiche written for this dashboard.

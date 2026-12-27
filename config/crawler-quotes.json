@@ -1,5 +1,5 @@
 {
-  "_comment": "Crawler theme flavour: Party Chat quotes and System ticker lines. Edit freely — add your own, remove the spicy ones, whatever suits your safe room. Delete this file and the dashboard falls back to a small built-in set. Quotes are short lines from Matt Dinniman's Dungeon Crawler Carl series; this is an unofficial fan tribute.",
+  "_comment": "Crawler theme flavour: Party Chat quotes, System ticker lines, and achievement toasts. Edit freely — add your own, remove the spicy ones, whatever suits your safe room. Delete this file and the dashboard falls back to a small built-in set. Quotes are short lines from Matt Dinniman's Dungeon Crawler Carl series and belong to the author; ticker and achievement lines are original pastiche. Unofficial fan tribute, not affiliated with or endorsed by the author or his publishers.",
   "ticker": [
     "Welcome, Crawler. The dungeon is watching.",
     "NEW QUEST: Hydrate. Reward: continued existence.",
