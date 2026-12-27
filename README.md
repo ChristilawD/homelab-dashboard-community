@@ -56,6 +56,13 @@ lines and achievements live in one editable file,
 ones, or delete the file and the theme falls back to a small built-in set.
 Unofficial fan tribute; see the License note at the bottom.
 
+New to the dungeon, or want to support the people who made it? Official
+links only:
+
+- [Matt Dinniman — official site](https://mattdinniman.com)
+- [Dungeon Crawler Carl series at Penguin Random House (Ace Books)](https://www.penguinrandomhouse.com/series/43C/dungeon-crawler-carl/)
+- [Dungeon Crawler Carl Audio Immersion Tunnel at Soundbooth Theater](https://soundbooth.app/dungeon-crawler-carl)
+
 ## Quick start
 
 ### Option A — configure in the browser (recommended)
