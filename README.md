@@ -42,6 +42,20 @@ groups, hosts and weather replace the placeholders via `admin.html`.*
   choice is remembered.
 - **Hosts** section for the machines behind the services.
 
+### For Dungeon Crawler Carl fans
+
+Looking for a Dungeon Crawler Carl homelab project? The **Crawler theme**
+turns this dashboard into a safe room: a System announcement ticker along
+the bottom, a random **NEW ACHIEVEMENT!** toast when you enter the theme,
+a **Party Chat** panel rotating quotes from Princess Donut, Carl, Mordecai,
+the System AI, Prepotente, Samantha, Lucia Mar and more, Carl's heart
+boxers draped on the header, and Princess Donut's crest sealed onto Party
+Status (Mongo is appalled when a monitor goes down). All quotes, ticker
+lines and achievements live in one editable file,
+`config/crawler-quotes.json` — add your own favourites, remove the spicy
+ones, or delete the file and the theme falls back to a small built-in set.
+Unofficial fan tribute; see the License note at the bottom.
+
 ## Quick start
 
 ### Option A — configure in the browser (recommended)
