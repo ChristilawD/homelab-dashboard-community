@@ -39,6 +39,12 @@
     {who:'Carl', color:'#37e0ff', text:'Goddammit, Donut.'},
     {who:'Princess Donut', color:'#ff7ab8', text:'Can you please stop shouting? It upsets Mongo.'}
   ];
+  var ACHIEVEMENTS=[
+    'Safe Room Entered. Reward: one (1) moment of peace. Do not waste it, Crawler.',
+    'Why Aren’t You Wearing Pants? You entered the dashboard in your boxers again. Reward: a Gold Apparel Box. It contains chaps.',
+    'Trailblazing Crazy Cat Lady. You brought a cat into the dungeon and she brought a tiara. Reward: a Bronze Pet Box.',
+    'You Read a Book! All eight of them. Twice. Reward: bragging rights and a suspicious amount of feelings.'
+  ];
   /* Lazy-load the editable quote library the first time the
      Crawler theme activates. Anything malformed keeps the
      fallback above — the theme must never break over flavour. */
@@ -55,6 +61,10 @@
           FLAVOR=data.ticker;
           flavorIdx=0;
         }
+        if(data && Array.isArray(data.achievements) && data.achievements.length
+           && data.achievements.every(function(a){ return typeof a==='string'; })){
+          ACHIEVEMENTS=data.achievements;
+        }
         if(data && Array.isArray(data.quotes) && data.quotes.length
            && data.quotes.every(function(q){ return q && q.who && q.text; })){
           QUOTES=data.quotes.map(function(q){
@@ -66,7 +76,7 @@
       })
       .catch(function(){ /* fallback flavour stands */ });
   }
-  var ticker=null, tickerMsg=null, toast=null, toastTimer=null, regalia=false;
+  var ticker=null, tickerMsg=null, toast=null, toastBody=null, toastTimer=null, lastAchievement=-1, regalia=false;
   var quotePanel=null, quoteBody=null, quoteWho=null, quoteText=null;
   var quoteIdx=0, quoteTimer=null, quoteHover=false, quoteFading=false;
   var rotateTimer=null, flavorIdx=0, turn=0, wasCrawler=false;
@@ -101,7 +111,7 @@
       head.textContent='NEW ACHIEVEMENT!';
       var body=document.createElement('div');
       body.className='ct-body';
-      body.textContent='Safe Room Entered. Reward: one (1) moment of peace. Do not waste it, Crawler.';
+      toastBody=body;
       toast.appendChild(head);
       toast.appendChild(body);
       document.body.appendChild(toast);
@@ -212,6 +222,13 @@
   }
   function showToast(){
     ensureEls();
+    /* Random achievement each entry, never the same twice in a row. */
+    if(toastBody && ACHIEVEMENTS.length){
+      var next=lastAchievement;
+      while(next===lastAchievement && ACHIEVEMENTS.length>1) next=(Math.random()*ACHIEVEMENTS.length)|0;
+      lastAchievement=next;
+      toastBody.textContent=ACHIEVEMENTS[next];
+    }
     /* Restart the transition cleanly on repeat entries. */
     toast.classList.remove('show');
     void toast.offsetWidth;
