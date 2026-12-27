@@ -10,7 +10,7 @@
   Tiles, groups, hosts, weather and branding come from config/dashboard-config.json.
   Edit them in admin.html — no HTML editing needed.
 -->
-<html lang="en" data-theme="cyberpunk">
+<html lang="en" data-theme="crawler">
 <head>
 <script>(function(){try{var t=localStorage.getItem('homelab-theme');if(t&&/^(cyberpunk|midnight|terminal|synthwave|tamriel|crawler)$/.test(t)){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 <meta charset="utf-8"/>
@@ -91,12 +91,12 @@
       <span class="loc" id="locLabel">YOUR CITY // STATE</span>
       <div class="theme-switcher" role="group" aria-label="Dashboard theme">
         <span class="ts-label" aria-hidden="true">Theme</span>
-        <button type="button" class="ts-btn on" data-theme-btn="cyberpunk" aria-pressed="true"><span class="ts-dot d-cyberpunk"></span>Cyberpunk</button>
+        <button type="button" class="ts-btn on" data-theme-btn="crawler" aria-pressed="true"><span class="ts-dot d-crawler"></span>Crawler</button>
+        <button type="button" class="ts-btn" data-theme-btn="cyberpunk" aria-pressed="false"><span class="ts-dot d-cyberpunk"></span>Cyberpunk</button>
         <button type="button" class="ts-btn" data-theme-btn="tamriel" aria-pressed="false"><span class="ts-dot d-tamriel"></span>Tamriel</button>
         <button type="button" class="ts-btn" data-theme-btn="midnight" aria-pressed="false"><span class="ts-dot d-midnight"></span>Midnight</button>
         <button type="button" class="ts-btn" data-theme-btn="terminal" aria-pressed="false"><span class="ts-dot d-terminal"></span>Terminal</button>
         <button type="button" class="ts-btn" data-theme-btn="synthwave" aria-pressed="false"><span class="ts-dot d-synthwave"></span>Synthwave</button>
-        <button type="button" class="ts-btn" data-theme-btn="crawler" aria-pressed="false"><span class="ts-dot d-crawler"></span>Crawler</button>
       </div>
     </div>
   </div>

@@ -38,7 +38,7 @@ generate with the built-in **Admin page (`admin.html`)**. Serve the
 folder with anything that serves files (the shipped Docker Compose +
 nginx setup is the easy path) and open it from a browser on your LAN.
 
-Six themes ship in the box — Cyberpunk (default), Tamriel, Midnight,
-Terminal, Synthwave, and Crawler (a Dungeon Crawler Carl safe room) —
+Six themes ship in the box — Crawler (default, a Dungeon Crawler Carl
+safe room), Cyberpunk, Tamriel, Midnight, Terminal, and Synthwave —
 with per-theme tile descriptions, Open-Meteo weather (no API key), and
 an optional Uptime Kuma status strip.

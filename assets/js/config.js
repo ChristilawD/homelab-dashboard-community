@@ -12,7 +12,7 @@
    ============================================================ */
 var DEFAULT_CONFIG = {
   "branding": {
-    "defaultTheme": "cyberpunk",
+    "defaultTheme": "crawler",
     "footer": "HOMELAB COMMAND \u00b7 MAIN DECK \u2014 EVERY SYSTEM, ONE BOARD",
     "kicker": "// HOMELAB MAINFRAME",
     "lanSubnet": "192.168.1.0/24",

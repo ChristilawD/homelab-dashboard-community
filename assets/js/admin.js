@@ -184,7 +184,7 @@ function renderBranding(){
     field('LAN subnet label', b.lanSubnet, "Admin.set('branding','lanSubnet',this.value)")+
     field('Location label', b.locationLabel, "Admin.set('branding','locationLabel',this.value)")+
     '<label>Default theme<select onchange="Admin.set(\'branding\',\'defaultTheme\',this.value)">'+
-      ['cyberpunk','tamriel','midnight','terminal','synthwave','crawler'].map(function(t){
+      ['crawler','cyberpunk','tamriel','midnight','terminal','synthwave'].map(function(t){
         return '<option value="'+t+'"'+(b.defaultTheme===t?' selected':'')+'>'+t+'</option>';
       }).join('')+'</select></label>'+
     textField('Subtitle (hero text)', b.subtitle, "Admin.set('branding','subtitle',this.value)")+

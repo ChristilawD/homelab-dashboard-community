@@ -36,7 +36,7 @@ browser (hard-refresh, Ctrl/Cmd+Shift+R, if it looks stale).
 | `footer` | Footer line |
 | `locationLabel` | Header location text (e.g. `YOUR CITY // STATE`) |
 | `lanSubnet` | Shown in the header LAN indicator (e.g. `192.168.1.0/24`) |
-| `defaultTheme` | Theme for first-time visitors: `cyberpunk`, `tamriel`, `midnight`, `terminal`, `synthwave` or `crawler`. Each visitor's own choice is remembered in their browser and overrides this |
+| `defaultTheme` | Theme for first-time visitors: `crawler` (default), `cyberpunk`, `tamriel`, `midnight`, `terminal` or `synthwave`. Each visitor's own choice is remembered in their browser and overrides this |
 
 ## `weather`
 

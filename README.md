@@ -6,7 +6,7 @@ and branding all come from one file, `config/dashboard-config.json`, and
 there is a built-in **Admin page (`admin.html`)** that lets you configure
 the tiles and generate the files for your own install — no HTML editing.
 
-![Themes](https://img.shields.io/badge/themes-cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave%20%7C%20crawler-blue)
+![Themes](https://img.shields.io/badge/themes-crawler%20%7C%20cyberpunk%20%7C%20tamriel%20%7C%20midnight%20%7C%20terminal%20%7C%20synthwave-blue)
 
 📚 **Expanded docs live in [`docs/wiki/`](docs/wiki/Home.md)** (also
 linked from the [project Wiki](https://github.com/ChristilawD/homelab-dashboard-community/wiki)) —
@@ -35,10 +35,10 @@ groups, hosts and weather replace the placeholders via `admin.html`.*
 - **System Status strip** powered by Uptime Kuma: live state, response
   time, and the last 60 heartbeats (1 hour) per monitor.
 - **Weather** from Open-Meteo (no API key), clock, and six themes —
-  Cyberpunk (default), Tamriel, Midnight, Terminal, Synthwave, and
-  Crawler (a Dungeon Crawler Carl safe room: torch-lit stone, a System
+  Crawler (default — a Dungeon Crawler Carl safe room: torch-lit stone, a System
   announcement ticker, NEW ACHIEVEMENT! toast, Party Chat quotes, and
-  sneaky party regalia) — with per-theme tile descriptions. Your theme
+  sneaky party regalia), Cyberpunk, Tamriel, Midnight, Terminal, and
+  Synthwave — with per-theme tile descriptions. Your theme
   choice is remembered.
 - **Hosts** section for the machines behind the services.
 

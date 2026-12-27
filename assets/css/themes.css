@@ -27,7 +27,7 @@
      styling throughout.
    No non-Cyberpunk theme recolours or reuses a Cyberpunk layer.
 
-   The active theme is `data-theme` on <html> (default cyberpunk).
+   The active theme is `data-theme` on <html> (default crawler).
    Palette / glass variables live in one block per theme below;
    the generic re-skin block re-skins cards / weather / hosts /
    controls / System Status from those vars so behaviour and
